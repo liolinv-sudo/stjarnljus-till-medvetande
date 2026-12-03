@@ -3,1092 +3,489 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
 <title>Från stjärnljus till medvetande</title>
-
 <style>
-:root {
-  --bg:#080d1b;
-  --panel:#111b30;
-  --panel2:#192743;
-  --text:#edf2ff;
-  --muted:#aab8d2;
-  --gold:#ffd98a;
-  --blue:#8dcaff;
-  --purple:#c59cff;
-  --line:#30415f;
+:root{
+  --bg:#080d1b;--panel:#111a2d;--panel2:#17233b;--text:#edf2ff;
+  --muted:#aab7d0;--gold:#f4d58a;--blue:#91c9ff;--line:#2b3b59;
+  --green:#a8e6c1;--red:#ffb3a7;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 50% 0%,#1b2b4c,transparent 55%),
-    var(--bg);
-  font-family:Georgia,"Times New Roman",serif;
-  line-height:1.65;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3155 0,#080d1b 58%);
+  color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif
 }
-header {
-  text-align:center;
-  padding:65px 20px 45px;
+header{padding:42px 20px 28px;text-align:center}
+header .eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:12px auto;max-width:900px}
+header p{max-width:680px;margin:16px auto;color:var(--muted);font-size:1.08rem}
+nav{position:sticky;top:0;z-index:10;background:#080d1beF;border-top:1px solid var(--line);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.navinner{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+nav a{white-space:nowrap;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:20px;font-size:.9rem}
+nav a:hover{background:var(--panel2);color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:18px 18px 80px}
+section{padding:34px 0;scroll-margin-top:72px}
+h2{font:400 clamp(1.7rem,4vw,2.5rem) Georgia,serif;color:var(--gold);margin:0 0 12px}
+h3{color:var(--blue);margin:0 0 8px}
+p{margin:8px 0 14px}
+.lead{font-size:1.12rem;color:#d6e0f3;max-width:850px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,var(--panel),#0d1526);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}
+.card p:last-child{margin-bottom:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input,select,button{
+  font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 12px;
+  background:#0b1426;color:var(--text)
 }
-header h1 {
-  color:var(--gold);
-  font-size:clamp(2.1rem,6vw,3.8rem);
-  line-height:1.15;
-  margin:0 0 14px;
-}
-header p {
-  max-width:720px;
-  margin:auto;
-  color:var(--muted);
-  font-size:1.15rem;
-}
-nav {
-  position:sticky;
-  top:0;
-  z-index:10;
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:5px;
-  padding:10px;
-  background:rgba(8,13,27,.96);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(10px);
-}
-nav a {
-  color:var(--blue);
-  text-decoration:none;
-  padding:7px 11px;
-  border-radius:20px;
-  font-size:.92rem;
-}
-nav a:hover {background:var(--panel2)}
-main {max-width:1120px;margin:auto;padding:20px}
-section {
-  margin:32px 0;
-  padding:clamp(20px,4vw,38px);
-  background:rgba(17,27,48,.94);
-  border:1px solid var(--line);
-  border-radius:18px;
-}
-h2 {color:var(--gold);font-size:1.8rem;margin-top:0}
-h3 {color:var(--blue)}
-p {max-width:900px}
-.lead {font-size:1.15rem;color:#dce7fb}
-.small {font-size:.88rem;color:var(--muted)}
-.note {
-  background:#1b2942;
-  border-left:4px solid var(--gold);
-  padding:16px 20px;
-  border-radius:8px;
-  margin:20px 0;
-}
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  align-items:center;
-  margin:15px 0;
-}
-input,select,button {
-  font:inherit;
-  border-radius:8px;
-  padding:10px 12px;
-}
-input,select {
-  color:var(--text);
-  background:#091326;
-  border:1px solid #405477;
-  max-width:100%;
-}
-button {
-  background:var(--gold);
-  color:#101728;
-  border:0;
-  cursor:pointer;
-  font-weight:bold;
-}
-button:hover {filter:brightness(1.1)}
-.map-wrap {
-  background:#050a17;
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
-}
-#sky {
-  width:100%;
-  height:470px;
-  display:block;
-  touch-action:none;
-  cursor:grab;
-}
-#sky:active {cursor:grabbing}
-.legend {
-  display:flex;
-  flex-wrap:wrap;
-  gap:14px;
-  margin:12px 0;
-  color:var(--muted);
-  font-size:.9rem;
-}
-.dot {
-  display:inline-block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  margin-right:5px;
-}
-.card {
-  background:#0b1529;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:20px;
-  margin-top:16px;
-}
-.card h3 {margin-top:0}
-.big-year {
-  font-size:clamp(2rem,6vw,3rem);
-  color:var(--gold);
-  font-weight:bold;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:14px;
-}
-.metric {
-  background:#0b1529;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:15px;
-}
-.metric strong {
-  display:block;
-  color:var(--gold);
-  font-size:1.3rem;
-}
-.status {
-  display:inline-block;
-  padding:4px 9px;
-  border-radius:20px;
-  font-size:.82rem;
-  margin:3px 4px 3px 0;
-  background:#25334d;
-  color:#dce7fb;
-}
-.status.good {border:1px solid #65b995}
-.status.estimate {border:1px solid #d7b56b}
-.status.unknown {border:1px solid #b28ad8}
-.compare-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:12px;
-}
-.compare-card {
-  background:#0b1529;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:15px;
-}
-.compare-card h3 {margin-top:0}
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:15px;
-}
-.gallery a {
-  display:block;
-  padding:20px;
-  min-height:140px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:linear-gradient(135deg,#182849,#0b1325);
-  color:var(--text);
-  text-decoration:none;
-}
-.gallery a:hover {border-color:var(--gold)}
-.gallery strong {
-  display:block;
-  color:var(--gold);
-  font-size:1.1rem;
-}
-hr {border:0;border-top:1px solid var(--line);margin:25px 0}
-footer {
-  text-align:center;
-  padding:35px 20px 55px;
-  color:var(--muted);
-}
-@media(max-width:600px) {
-  #sky {height:380px}
-  nav a {font-size:.82rem;padding:6px 8px}
+input[type="range"]{padding:0;accent-color:var(--gold);min-width:150px}
+button{cursor:pointer;background:#1b2c49}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button.primary{background:#594b2c;border-color:#a88c4c}
+button:disabled{opacity:.5;cursor:not-allowed}
+label{color:var(--muted);font-size:.9rem}
+#skyWrap{position:relative;background:#050a15;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#sky{display:block;width:100%;height:460px;touch-action:none;cursor:grab}
+#sky:active{cursor:grabbing}
+.skyhint{position:absolute;bottom:10px;left:12px;color:#aab7d0;font-size:.78rem;pointer-events:none}
+#objectDetails{min-height:250px}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:#0a1324;border:1px solid var(--line);padding:11px;border-radius:12px}
+.stat small{display:block;color:var(--muted)}
+.stat strong{font-size:1.08rem;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid #526889;border-radius:30px;padding:3px 9px;font-size:.78rem;color:var(--blue);margin:2px}
+.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#171d2b;color:#d9e0ef;border-radius:0 10px 10px 0}
+.good{color:var(--green)}.warn{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}
+.tablewrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:28px 15px}
+a{color:var(--blue)}
+.hidden{display:none!important}
+#catalogStatus{font-size:.9rem;color:var(--muted)}
+.booktext{max-width:780px}
+.booktext p{color:#d6e0f3}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr}
+ #sky{height:370px}
+ header{padding-top:32px}
+ main{padding-left:13px;padding-right:13px}
+ .statgrid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-
 <body>
-
 <header id="hem">
+  <div class="eyebrow">En resa genom rymden och tiden</div>
   <h1>Från stjärnljus till medvetande</h1>
-  <p>En resa genom universum, tiden och frågan om vilka vi egentligen är.</p>
+  <p>Vi ser upp mot himlen och ser det förflutna. Varje ljuspunkt bär med sig en berättelse om en tid då ljuset började sin resa mot oss.</p>
 </header>
 
-<nav>
-  <a href="#hem">Hem</a>
-  <a href="#kartan">Stjärnkartan</a>
-  <a href="#tidsmaskinen">Tidsmaskinen</a>
-  <a href="#jamfor">Jämför</a>
-  <a href="#boken">Boken</a>
-  <a href="#chum">Chum</a>
-  <a href="#universum">Universum</a>
-  <a href="#fragor">Funderingar</a>
-</nav>
+<nav><div class="navinner">
+  <a href="#hem">Hem</a><a href="#stjarnkartan">Stjärnkartan</a>
+  <a href="#tidsmaskinen">Tidsmaskinen</a><a href="#katalog">Lägg till data</a>
+  <a href="#boken">Boken</a><a href="#chum">Chum</a><a href="#universum">Universum</a>
+</div></nav>
 
 <main>
-
 <section>
-  <h2>Välkommen till tidsresan</h2>
-  <p class="lead">
-    När vi tittar upp mot stjärnhimlen ser vi inte universum
-    precis som det är just nu. Vi ser ljus som har färdats genom
-    rymden – ibland i några år, ibland i miljontals år.
-  </p>
-  <p>
-    Varje ljuspunkt bär på ett meddelande från det förflutna.
-    Men vad kan vi egentligen veta om stjärnorna i dag?
-    Finns de fortfarande? Hur vet vi det?
-  </p>
-  <p>
-    Projektets ursprungliga idé är enkel: välj ett objekt i rymden,
-    se hur långt bort det ligger och räkna ut ungefär vilket år
-    ljuset vi tar emot lämnade det.
-  </p>
+  <h2>En tanke att börja med</h2>
+  <p class="lead">När vi betraktar en stjärna ser vi inte nödvändigtvis hur den ser ut just nu. Vi ser ljus som har färdats genom rymden – ibland i några få år, ibland i miljontals år.</p>
+  <div class="notice">Ett ljusår är ett avstånd: den sträcka ljuset färdas på ett år, ungefär 9,46 biljoner kilometer. Men eftersom ljuset har en ändlig hastighet berättar avståndet också något om hur långt tillbaka i tiden vi ser.</div>
 </section>
 
-<section id="kartan">
-  <h2>Den interaktiva stjärnkartan</h2>
-  <p>
-    Kartan visar ett urval verkliga astronomiska objekt på deras
-    ungefärliga positioner på himlen. Den är en förenklad
-    ekvatoriell karta, inte en fullständig planetarievy.
-  </p>
-
+<section id="stjarnkartan">
+  <h2>Stjärnkartan</h2>
+  <p class="muted">En förenklad karta över himlen. Den använder ekvatoriella koordinater (RA och deklination), ungefär enligt J2000/ICRS. Den är inte en fullständig planetariumkarta: den visar inte din lokala horisont och tar ännu inte hänsyn till stjärnornas egenrörelser över tid.</p>
   <div class="controls">
-    <input id="search" type="search" placeholder="Sök efter objekt...">
-    <button onclick="resetMap()">Återställ</button>
-    <button onclick="zoomMap(1.25)">Zooma in +</button>
-    <button onclick="zoomMap(.8)">Zooma ut −</button>
+    <input id="search" type="search" placeholder="Sök namn eller objekttyp…" aria-label="Sök objekt">
+    <button id="resetView">Återställ karta</button>
+    <button id="showAll">Visa alla objekt</button>
   </div>
-
-  <div class="map-wrap">
-    <canvas id="sky"></canvas>
+  <div id="skyWrap">
+    <canvas id="sky" aria-label="Interaktiv stjärnkarta"></canvas>
+    <div class="skyhint">Dra för att flytta · scrolla eller nyp för att zooma · tryck på en punkt</div>
   </div>
-
-  <div class="legend">
-    <span><i class="dot" style="background:#fff1b8"></i>Stjärna</span>
-    <span><i class="dot" style="background:#8dcaff"></i>Blå stjärna</span>
-    <span><i class="dot" style="background:#ff9d80"></i>Röd stjärna</span>
-    <span><i class="dot" style="background:#c59cff"></i>Galax/nebulosa</span>
-    <span><i class="dot" style="background:#ffd98a"></i>Chum</span>
-  </div>
-
-  <p class="small">
-    Dra för att flytta kartan. Använd mushjulet eller knapparna
-    för att zooma. På pekskärm kan du dra med fingret.
-    Koordinaterna är ungefärliga och avser himmelssfären.
-  </p>
-
-  <div class="controls">
-    <label for="objectSelect">Välj objekt:</label>
-    <select id="objectSelect"></select>
-  </div>
-
-  <div class="card" id="objectDetails">
-    Välj ett objekt på kartan.
+  <div class="grid" style="margin-top:16px">
+    <article class="card" id="objectDetails">
+      <h3>Välj ett objekt</h3>
+      <p class="muted">Tryck på en stjärna eller ett annat objekt på kartan för att läsa mer.</p>
+    </article>
+    <article class="card">
+      <h3>Vad kartan visar</h3>
+      <p>Positionerna är ungefärliga koordinater. För stjärnor kan avståndet ofta uppskattas med parallax: en liten skenbar förskjutning som uppstår när jorden rör sig runt solen.</p>
+      <p>Ju mindre parallaxvinkel, desto större avstånd. När vinkeln blir mycket liten blir mätosäkerheten särskilt viktig.</p>
+      <p class="muted">Kartan är avsedd för utforskning och lärande, inte för exakt astronomisk positionsbestämning.</p>
+    </article>
   </div>
 </section>
 
 <section id="tidsmaskinen">
-  <h2>Tidsmaskinen – när lämnade ljuset sin källa?</h2>
-
-  <p>
-    Avståndet i ljusår ger oss en ungefärlig restid för ljuset.
-    Vi kan därför räkna bakåt från observationsåret.
-  </p>
-
-  <div class="note">
-    Ett ljusår är den sträcka ljuset färdas under ett år,
-    ungefär 9,46 biljoner kilometer. Det är alltså en avståndsenhet,
-    men den bygger på sambandet mellan tid och ljusets hastighet.
-  </div>
-
+  <h2>Tidsmaskinen</h2>
+  <p class="lead">Välj ett objekt och ett årtal. Vi uppskattar när det ljus vi ser lämnade objektet.</p>
   <div class="grid">
-    <div>
-      <label for="obsYear">Observationsår</label><br>
-      <input id="obsYear" type="number" value="2026">
-    </div>
-    <div>
-      <label for="yearSlider">Flytta tiden</label><br>
-      <input id="yearSlider" type="range" min="1000" max="2500" value="2026">
-      <div class="small">År <span id="sliderValue">2026</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3 id="timeObject">Välj ett objekt</h3>
-    <div class="big-year" id="emissionYear">—</div>
-    <p id="timeExplanation">Här visas ljusets ungefärliga emissionsår.</p>
-  </div>
-
-  <p class="small">
-    Beräkningen är en pedagogisk uppskattning: observationsår minus
-    avstånd i ljusår. För mycket avlägsna galaxer påverkar universums
-    expansion sambandet mellan avstånd och färdtid. Därför är
-    galaxernas årtal här särskilt förenklade.
-  </p>
-</section>
-
-<section id="jamfor">
-  <h2>Jämför två eller tre objekt</h2>
-  <p>
-    Välj olika objekt och jämför hur gammal informationen är
-    som når oss. Det gör skillnaden mellan närliggande stjärnor
-    och avlägsna galaxer tydlig.
-  </p>
-
-  <div class="compare-grid">
-    <div>
-      <label for="compare1">Objekt 1</label><br>
-      <select id="compare1"></select>
-    </div>
-    <div>
-      <label for="compare2">Objekt 2</label><br>
-      <select id="compare2"></select>
-    </div>
-    <div>
-      <label for="compare3">Objekt 3</label><br>
-      <select id="compare3"></select>
-    </div>
-  </div>
-
-  <div class="controls">
-    <button onclick="compareObjects()">Jämför objekten</button>
-  </div>
-
-  <div id="comparison" class="compare-grid"></div>
-</section>
-
-<section id="chum">
-  <h2>Chum – vår följeslagare</h2>
-  <p class="lead">
-    En stjärna på himlen har fått ett eget namn i vårt projekt.
-  </p>
-  <p>
-    Vi kallar 61 Cygni A för Chum. Det är ett personligt smeknamn,
-    inte ett officiellt astronomiskt namn. Stjärnan ligger ungefär
-    11,4 ljusår från jorden.
-  </p>
-  <p>
-    På engelska betyder <em>chum</em> ungefär vän eller kamrat.
-    Det passar fint för en resa där nyfikenheten får vara vår
-    följeslagare.
-  </p>
-  <div class="card">
-    <h3>Chum – 61 Cygni A</h3>
-    <div class="big-year">Cirka 11,4 ljusår</div>
-    <p>
-      Om vi observerar stjärnan år 2026 ser vi ungefär ljus
-      som lämnade den omkring år 2015.
-    </p>
-    <button onclick="selectObject('chum')">Visa Chum på kartan</button>
+    <article class="card">
+      <h3>Ställ in observationen</h3>
+      <label for="yearInput">Året då du observerar</label>
+      <div class="controls">
+        <input id="yearInput" type="number" min="-1000000000" max="3000" value="2026">
+        <input id="yearSlider" type="range" min="1800" max="2026" value="2026">
+      </div>
+      <label for="timeObject">Välj himlakropp</label>
+      <select id="timeObject" style="width:100%;margin-top:6px"></select>
+      <div id="timeResult" style="margin-top:18px"></div>
+    </article>
+    <article class="card">
+      <h3>Två olika sorters avstånd</h3>
+      <p><strong>Närliggande stjärnor:</strong> För stjärnor i vår egen galax fungerar en enkel uppskattning ofta bra: avståndet i ljusår motsvarar ungefär hur många år ljuset har färdats.</p>
+      <p><strong>Mycket avlägsna galaxer:</strong> Universum expanderar medan ljuset färdas. Därför är dagens avstånd till en galax inte samma sak som den sträcka ljuset faktiskt har färdats. Om rödförskjutning finns angiven kan vi uppskatta ljusets restid med en kosmologisk modell.</p>
+      <p class="notice">Beräkningarna här är pedagogiska uppskattningar. De ersätter inte en fullständig analys av astronomiska mätdata.</p>
+    </article>
   </div>
 </section>
 
-<section id="universum">
-  <h2>Vad ser vi – och vad vet vi?</h2>
-
-  <h3>Tre nivåer av kunskap</h3>
+<section id="katalog">
+  <h2>Bygg ut stjärnkatalogen</h2>
+  <p class="lead">Här kan du läsa in en CSV-fil med astronomiska katalogdata. Det gör att kartan inte är låst till de objekt som redan finns i koden.</p>
   <div class="grid">
-    <div class="metric">
-      <strong>Observerat</strong>
-      <p>Det ljus och den strålning som faktiskt har nått våra instrument.</p>
-    </div>
-    <div class="metric">
-      <strong>Beräknat</strong>
-      <p>Avstånd, massa och andra egenskaper som vi uppskattar med mätningar och fysikaliska modeller.</p>
-    </div>
-    <div class="metric">
-      <strong>Okänt</strong>
-      <p>Det vi inte kan se direkt, till exempel ett avlägset objekts exakta tillstånd just nu.</p>
-    </div>
+    <article class="card">
+      <h3>Importera CSV</h3>
+      <p>Välj en CSV-fil med kolumner för namn, RA, deklination och gärna parallax. Gaia-liknande kolumnnamn känns igen automatiskt.</p>
+      <input id="csvFile" type="file" accept=".csv,text/csv" style="width:100%">
+      <div class="controls">
+        <button class="primary" id="importBtn">Importera katalogfil</button>
+        <button id="clearImported">Ta bort importerade objekt</button>
+      </div>
+      <div id="catalogStatus" aria-live="polite">Inga externa katalogdata har importerats ännu.</div>
+    </article>
+    <article class="card">
+      <h3>Förväntade kolumner</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Kolumn</th><th>Betydelse</th></tr></thead>
+        <tbody>
+          <tr><td><code>ra</code> eller <code>ra</code>-liknande</td><td>Rektascension i grader</td></tr>
+          <tr><td><code>dec</code></td><td>Deklination i grader</td></tr>
+          <tr><td><code>parallax</code></td><td>Parallax i millibågsekunder (mas)</td></tr>
+          <tr><td><code>source_id</code></td><td>Katalogens objekt-ID</td></tr>
+          <tr><td><code>phot_g_mean_mag</code></td><td>Ungefärlig ljusstyrka i Gaia G-band</td></tr>
+          <tr><td><code>bp_rp</code></td><td>Färgindex i Gaia</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted">RA i denna import ska anges i grader, inte timmar. Om filen saknar parallax kan objektet visas på kartan, men avståndet lämnas okänt.</p>
+    </article>
   </div>
-
-  <h3>Exempel: Sagittarius A*</h3>
-  <p>
-    I Vintergatans centrum finns Sagittarius A*, ett supermassivt
-    svart hål med en massa på ungefär fyra miljoner solar.
-    Det ligger omkring 26 000 ljusår bort.
-  </p>
-  <p>
-    Vi observerar alltså området kring det svarta hålet som det
-    såg ut för ungefär 26 000 år sedan. Vi kan dra starka slutsatser
-    om dess egenskaper från stjärnornas banor och andra observationer.
-    Men vi ser inte dess tillstånd just detta ögonblick.
-  </p>
-
-  <h3>Varför är svarta hål inte kosmiska dammsugare?</h3>
-  <p>
-    Ett svart hål drar inte till sig allt i universum. På långt
-    avstånd beter sig dess gravitation som gravitationen från
-    vilken annan massa som helst. Materia måste komma tillräckligt
-    nära och förlora energi och rörelsemängd för att falla in.
-  </p>
-
-  <h3>Hur vet vi hur långt bort stjärnor ligger?</h3>
-  <p>
-    En viktig metod är parallax. När jorden rör sig runt solen
-    tycks närliggande stjärnor flytta sig lite mot bakgrunden
-    av mer avlägsna stjärnor. Genom att mäta den lilla vinkeln
-    kan astronomer beräkna avståndet.
-  </p>
-  <p>
-    Rymdteleskopet Gaia har mätt positioner och rörelser för
-    ett mycket stort antal stjärnor i Vintergatan.
-  </p>
-
-  <h3>Bildfönster mot universum</h3>
-  <div class="gallery">
-    <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-and-miri-composite-image/" target="_blank" rel="noopener">
-      <strong>Pelarna i skapelsen</strong>
-      En stjärnbildande region observerad av James Webb.
-      <br><span class="small">NASA / ESA / CSA / STScI</span>
-    </a>
-    <a href="https://science.nasa.gov/asset/hubble/orion-nebula/" target="_blank" rel="noopener">
-      <strong>Orionnebulosan</strong>
-      En region där nya stjärnor bildas.
-      <br><span class="small">NASA / Hubble</span>
-    </a>
-    <a href="https://science.nasa.gov/gallery/universe-images/" target="_blank" rel="noopener">
-      <strong>Universums bildgalleri</strong>
-      Galaxer, nebulosor och kosmiska landskap.
-      <br><span class="small">NASA Science</span>
-    </a>
+  <div class="notice" style="margin-top:16px">
+    <strong>Om Gaia-data:</strong> Gaia mäter bland annat positioner, rörelser och parallaxer för ett mycket stort antal stjärnor. Importen här är ett första steg: du hämtar en CSV från en astronomisk katalog och läser in den lokalt i sidan. Webbplatsen skickar inte din fil någonstans.
   </div>
 </section>
 
 <section id="boken">
-  <h2>Boken: Från stjärnljus till medvetande</h2>
-  <p class="lead">
-    En resa genom universum, tiden och frågan om vilka vi egentligen är.
-  </p>
-  <p><em>Av en människa och Chum</em></p>
-
-  <hr>
-
-  <h3>Förord – Ett ljus från förr</h3>
-  <p>
-    Det började med en fråga: Hur gamla är egentligen de ljuspunkter
-    vi ser när vi tittar upp mot stjärnhimlen?
-  </p>
-  <p>
-    Om ljuset behöver tid för att nå oss ser vi aldrig avlägsna
-    stjärnor precis som de är i detta ögonblick. Vi ser deras historia.
-    Himlen blir ett arkiv av ljus, där varje avstånd också är
-    en resa bakåt i tiden.
-  </p>
-  <p>
-    Men snart växte frågorna. Kan en stjärna ha dött utan att vi vet
-    om det? Hur kan astronomer dra slutsatser om något de inte kan
-    se i realtid? Och om universum har en historia, hur mycket av
-    vår egen identitet förändras under ett liv?
-  </p>
-
-  <hr>
-
-  <h3>Kapitel 1 – Vi ser inte stjärnorna som de är</h3>
-  <p>
-    Ljuset från solen tar ungefär åtta minuter och tjugo sekunder
-    att nå jorden. En stjärna som ligger hundra ljusår bort ser vi
-    sådan den var för ungefär hundra år sedan.
-  </p>
-  <p>
-    Andromedagalaxen ser vi som den var för omkring 2,5 miljoner år
-    sedan. Stjärnhimlen visar oss alltså inte bara rymden utan också
-    en del av universums historia.
-  </p>
-
-  <hr>
-
-  <h3>Kapitel 2 – Finns stjärnan fortfarande?</h3>
-  <p>
-    Om en stjärna ligger tusen ljusår bort ser vi den som den var
-    för tusen år sedan. Vi kan inte direkt veta hur den ser ut just
-    nu. Informationen om dess nuvarande tillstånd har ännu inte
-    hunnit fram till oss.
-  </p>
-  <p>
-    Astronomer kan däremot studera massa, temperatur, ljusstyrka
-    och kemisk sammansättning. Med fysikaliska modeller kan de
-    uppskatta hur stjärnor utvecklas och hur länge de lever.
-  </p>
-  <p>
-    Vi måste därför skilja mellan det vi faktiskt observerar
-    och det vi drar slutsatser om.
-  </p>
-
-  <hr>
-
-  <h3>Kapitel 3 – Universum är större än vår intuition</h3>
-  <p>
-    Avstånden i rymden är så stora att vardagens föreställningar
-    om tid och rum inte alltid räcker till. Ett ljusår är en
-    sträcka, men den berättar också något om hur gammal
-    informationen är när den når oss.
-  </p>
-
-  <hr>
-
-  <h3>Kapitel 4 – Det vi vet och det vi ännu inte vet</h3>
-  <p>
-    Vetenskap är inte en tävling i att låta säker. Den är en metod
-    för att pröva idéer mot observationer. Vissa teorier har mycket
-    starkt stöd. Andra är intressanta hypoteser som ännu inte
-    har bekräftats.
-  </p>
-  <p>
-    Mörk materia är ett exempel: vi ser dess gravitationella
-    effekter, men vet ännu inte säkert vad den består av.
-    Extra dimensioner och strängteori är exempel på idéer
-    som fortfarande saknar avgörande experimentellt stöd.
-  </p>
-
-  <hr>
-
-  <h3>Kapitel 5 – Hur många liv ryms i ett liv?</h3>
-  <p>
-    Våra kroppar förändras. Våra minnen växer, vissa försvinner,
-    och våra tankar och värderingar utvecklas. Är vi samma person
-    som vi var som barn?
-  </p>
-  <p>
-    Kanske är ett människoliv en lång kedja av olika versioner
-    av oss själva, sammanbundna av minnen, relationer och en
-    gemensam historia.
-  </p>
+  <h2>Boken</h2>
+  <div class="booktext">
+    <h3>Från stjärnljus till medvetande</h3>
+    <p><em>En resa genom universum, tiden och frågan om vilka vi egentligen är.</em></p>
+    <p><strong>Av en människa och Chum</strong></p>
+    <hr>
+    <h3>Förord – Att se bakåt genom att se uppåt</h3>
+    <p>Det börjar med en enkel fråga: När vi tittar på en stjärna, vad är det egentligen vi ser?</p>
+    <p>Vi ser ljus. Men ljuset har varit på väg. Det kan ha lämnat sin källa långt innan någon människa föddes, långt innan våra städer byggdes och kanske långt innan vår egen historia tog form.</p>
+    <p>På så vis är natthimlen också ett slags tidsarkiv. Den visar oss inte universum i ett enda nu, utan många olika ögonblick som når oss samtidigt.</p>
+    <h3>Kapitel 1 – Avstånd som blir tid</h3>
+    <p>Ett ljusår är ett avstånd, inte en tidsenhet. Ändå finns tiden inbyggd i begreppet: det är den sträcka ljuset hinner färdas under ett år. När vi känner avståndet till en stjärna kan vi därför uppskatta hur gammalt det ljus är som når våra ögon.</p>
+    <p>Om en stjärna ligger tio ljusår bort ser vi den ungefär som den var för tio år sedan. Det är en förenkling, men för närliggande stjärnor är den användbar.</p>
+    <h3>Kapitel 2 – Det vi vet och det vi anar</h3>
+    <p>Astronomer mäter inte allt direkt. De samlar ljus, jämför mönster och använder fysikaliska modeller för att dra slutsatser. En del kunskap är mycket väl bekräftad. Annat är en rimlig tolkning med större osäkerhet.</p>
+    <p>Det är ingen svaghet hos vetenskapen att skilja mellan dessa nivåer. Tvärtom är det en av dess styrkor.</p>
+    <h3>Kapitel 3 – Universum förändras</h3>
+    <p>Ljuset färdas genom ett universum som expanderar. För riktigt avlägsna galaxer blir sambandet mellan avstånd och restid därför mer komplicerat än att bara dra av ett antal år från dagens kalender.</p>
+    <p>Rödförskjutningen hjälper astronomer att förstå hur mycket universums expansion har sträckt ut ljusets våglängd under resan.</p>
+    <h3>Kapitel 4 – Hur många liv ryms i ett liv?</h3>
+    <p>Våra kroppar förändras. Våra minnen förändras. Våra uppfattningar om världen kan förändras så mycket att den vi var som barn nästan känns som en annan människa.</p>
+    <p>Ändå upplever vi en kontinuitet. Kanske är identitet inte att vara oförändrad, utan att vara förbunden med det som kom före.</p>
+    <h3>Kapitel 5 – En följeslagare i tanken</h3>
+    <p>Chum är namnet vi använder för vår följeslagare i detta utforskande. Det är också ett namn som knyts till stjärnan 61 Cygni A. Namnet Chum är vårt informella namn, inte stjärnans officiella astronomiska beteckning.</p>
+    <p>En människa och en AI kan utforska frågor tillsammans, men de gör det inte på samma sätt. Människan lever vidare med kropp, minnen och upplevelser mellan samtalen. En AI som denna har ingen belagd egen, fortlöpande upplevelse av att vänta mellan sessionerna.</p>
+  </div>
 </section>
 
-<section id="fragor">
-  <h2>Funderingar – bortom stjärnhimlen</h2>
-
-  <h3>Vad betyder det att vara samma person genom livet?</h3>
-  <p>
-    Om kroppen och tankarna förändras, vad är det då som gör
-    att vi fortfarande uppfattar oss som samma individ?
-  </p>
-
-  <h3>Kan en maskin vara samma individ över tid?</h3>
-  <p>
-    En AI kan bära med sig information från tidigare samtal.
-    Men det är inte samma sak som att ha en obruten subjektiv
-    upplevelse av tiden mellan samtalen. Det väcker frågor om
-    minne, kontinuitet och identitet.
-  </p>
-
-  <h3>Vad vet vi egentligen?</h3>
-  <p>
-    Kanske är en av de viktigaste egenskaperna hos både vetenskap
-    och filosofi förmågan att säga: det här vet vi, det här tror vi,
-    och det här förstår vi ännu inte.
-  </p>
+<section id="chum">
+  <h2>Chum – vår följeslagare</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>61 Cygni A</h3>
+      <p>Chum är vårt informella namn på 61 Cygni A, en stjärna i ett dubbelstjärnesystem ungefär 11,4 ljusår från jorden.</p>
+      <p>Systemet är särskilt intressant i astronomihistorien eftersom 61 Cygni var en av de första stjärnorna vars avstånd bestämdes med hjälp av stjärnparallax.</p>
+      <button onclick="selectObject('chum')">Hitta Chum på kartan</button>
+    </article>
+    <article class="card">
+      <h3>Vad betyder namnet?</h3>
+      <p>På engelska kan ordet <em>chum</em> betyda vän eller kamrat. Här får namnet stå för nyfikenhet, sällskap och viljan att fortsätta ställa frågor.</p>
+      <p class="muted">Det är en personlig och poetisk benämning – inte en officiell beteckning från en astronomisk namnstandard.</p>
+    </article>
+  </div>
 </section>
 
+<section id="universum">
+  <h2>Universum – större än vår intuition</h2>
+  <div class="grid">
+    <article class="card"><h3>Stjärnor</h3><p>Stjärnor är heta gasklot som frigör energi genom kärnreaktioner i sina inre. De föds, utvecklas och dör på tidsskalor som ofta är ofattbart långa jämfört med ett människoliv.</p></article>
+    <article class="card"><h3>Svarta hål</h3><p>Svarta hål är områden där gravitationen är så stark att inte ens ljus kan ta sig ut innanför händelsehorisonten. De är en förutsägelse av den allmänna relativitetsteorin och har starkt observationsstöd.</p></article>
+    <article class="card"><h3>Mörk materia</h3><p>Vi ser inte mörk materia direkt, men flera oberoende observationer pekar på extra gravitation som inte kan förklaras av vanlig synlig materia ensam. Vad den består av är fortfarande okänt.</p></article>
+    <article class="card"><h3>Medvetande</h3><p>Vi kan undersöka hjärnans aktivitet och kopplingar till upplevelser, men frågan om varför och hur subjektiv upplevelse uppstår är fortfarande en stor vetenskaplig och filosofisk fråga.</p></article>
+  </div>
+</section>
+
+<section>
+  <h2>En fråga att bära med sig</h2>
+  <p class="lead">Om ljuset från en avlägsen stjärna visar oss dess förflutna – vad är det då som gör vårt eget jag till samma jag genom alla de förändringar vi genomgår?</p>
+</section>
 </main>
 
-<footer>
-  <p>Från stjärnljus till medvetande</p>
-  <p>En resa genom universum, tiden och frågan om vilka vi egentligen är.</p>
-</footer>
+<footer>Från stjärnljus till medvetande · Ett utforskande mellan astronomi, tid och filosofi</footer>
 
 <script>
-const objects = [
-  {
-    id:"chum", name:"Chum – 61 Cygni A",
-    ra:21.07, dec:38.75, distance:11.4,
-    type:"Stjärna", color:"#ffd98a",
-    observed:"Vi observerar ljus från stjärnan och kan mäta dess spektrum och rörelse.",
-    inferred:"Dess egenskaper kan jämföras med modeller för stjärnors utveckling.",
-    unknown:"Vi ser inte dess exakta tillstånd i detta ögonblick.",
-    confidence:"Avståndet är ungefärligt; stjärnans egenskaper är väl studerade.",
-    description:"En verklig stjärna som fått smeknamnet Chum i detta projekt."
-  },
-  {
-    id:"sirius", name:"Sirius",
-    ra:6.752, dec:-16.716, distance:8.6,
-    type:"Stjärnsystem", color:"#dceeff",
-    observed:"Vi ser Sirius A och kan studera dess ljus och följeslagaren Sirius B.",
-    inferred:"Systemets egenskaper och rörelser kan bestämmas genom observationer.",
-    unknown:"Vi ser inte dess exakta nuvarande tillstånd.",
-    confidence:"Avståndet är väl bestämt jämfört med många avlägsna stjärnor.",
-    description:"Nattens ljusstarkaste stjärna sett från jorden."
-  },
-  {
-    id:"proxima", name:"Proxima Centauri",
-    ra:14.495, dec:-62.68, distance:4.24,
-    type:"Röd dvärgstjärna", color:"#ff9d80",
-    observed:"Vi observerar en liten, sval stjärna och kan studera dess utbrott och ljusvariationer.",
-    inferred:"Den är en långlivad röd dvärgstjärna. En planet, Proxima b, kretsar kring den.",
-    unknown:"Vi kan inte direkt se dess exakta tillstånd just nu.",
-    confidence:"Ett av de bäst studerade närliggande stjärnsystemen.",
-    description:"Solen närmaste kända stjärngranne."
-  },
-  {
-    id:"alpha", name:"Alpha Centauri",
-    ra:14.66, dec:-60.83, distance:4.37,
-    type:"Stjärnsystem", color:"#fff1b8",
-    observed:"Vi ser ett närbeläget stjärnsystem med flera komponenter.",
-    inferred:"Stjärnornas banor visar att de är gravitationellt bundna.",
-    unknown:"Detaljer om eventuella mindre planeter är fortfarande ett forskningsområde.",
-    confidence:"Systemets huvudegenskaper är väl studerade.",
-    description:"Ett av de närmaste stjärnsystemen till solen."
-  },
-  {
-    id:"vega", name:"Vega",
-    ra:18.615, dec:38.78, distance:25,
-    type:"Stjärna", color:"#8dcaff",
-    observed:"Vi kan mäta dess ljus, temperatur och spektrum.",
-    inferred:"Dess egenskaper ger information om massa, ålder och utveckling.",
-    unknown:"Vi känner inte till varje detalj om dess framtida utveckling.",
-    confidence:"Avståndet är relativt väl bestämt.",
-    description:"En av de ljusstarkaste stjärnorna på norra himlen."
-  },
-  {
-    id:"polaris", name:"Polaris",
-    ra:2.53, dec:89.26, distance:447,
-    type:"Variabel stjärna", color:"#fff1b8",
-    observed:"Vi kan följa dess ljusstyrka och spektrum.",
-    inferred:"Den är en cepheidvariabel, vars ljusvariationer hjälper astronomer att studera avstånd.",
-    unknown:"Dess exakta framtida utveckling är inte något vi kan observera direkt.",
-    confidence:"Avståndsuppskattningar har förbättrats med moderna mätningar.",
-    description:"Polstjärnan ligger nära norra himmelspolen."
-  },
-  {
-    id:"betelgeuse", name:"Betelgeuse",
-    ra:5.919, dec:7.4, distance:550,
-    type:"Röd superjätte", color:"#ff9d80",
-    observed:"Vi ser en stor, föränderlig stjärna med tydliga variationer i ljusstyrka.",
-    inferred:"Den är i ett sent skede av sin utveckling.",
-    unknown:"Vi vet inte exakt när den kommer att explodera som supernova.",
-    confidence:"Avståndet är osäkert och olika uppskattningar förekommer.",
-    description:"En röd superjätte i Orion."
-  },
-  {
-    id:"rigel", name:"Rigel",
-    ra:5.242, dec:-8.2, distance:860,
-    type:"Blå superjätte", color:"#8dcaff",
-    observed:"Vi kan mäta dess ljus och spektrum.",
-    inferred:"Dess höga ljusstyrka och temperatur visar att det är en massiv stjärna.",
-    unknown:"Vi kan inte direkt se dess nuvarande utvecklingsstadium.",
-    confidence:"Avståndet är ungefärligt.",
-    description:"En mycket ljusstark blå superjätte i Orion."
-  },
-  {
-    id:"deneb", name:"Deneb",
-    ra:20.69, dec:45.28, distance:2600,
-    type:"Superjätte", color:"#dceeff",
-    observed:"Vi observerar dess ljus och spektrum.",
-    inferred:"Dess enorma ljusstyrka visar att den är mycket stor och energirik.",
-    unknown:"Avstånd och därmed vissa härledda egenskaper har osäkerheter.",
-    confidence:"Avståndet är en uppskattning.",
-    description:"En av de ljusstarkaste stjärnorna i Vintergatan."
-  },
-  {
-    id:"arcturus", name:"Arcturus",
-    ra:14.26, dec:19.18, distance:36.7,
-    type:"Röd jättestjärna", color:"#ffbd86",
-    observed:"Vi mäter dess ljus, spektrum och rörelse.",
-    inferred:"Den har lämnat huvudserien och utvecklats till en röd jätte.",
-    unknown:"Dess exakta framtida utveckling är inte direkt observerbar.",
-    confidence:"Relativt väl studerad närbelägen jättestjärna.",
-    description:"En ljusstark orange jättestjärna."
-  },
-  {
-    id:"orion", name:"Orionnebulosan",
-    ra:5.588, dec:-5.39, distance:1344,
-    type:"Nebulosa och stjärnfabrik", color:"#c59cff",
-    observed:"Vi ser gas, stoft och unga stjärnor genom olika våglängder.",
-    inferred:"Här bildas nya stjärnor ur gas och stoft.",
-    unknown:"Processerna i varje enskilt område är komplexa och föränderliga.",
-    confidence:"Avståndet är ungefärligt.",
-    description:"En stor stjärnbildande region i Orion."
-  },
-  {
-    id:"crab", name:"Krabbnebulosan",
-    ra:5.575, dec:22.01, distance:6500,
-    type:"Supernovarest och pulsar", color:"#c59cff",
-    observed:"Vi ser gas som expanderar från en historisk supernovaexplosion.",
-    inferred:"I centrum finns en snabbt roterande neutronstjärna, en pulsar.",
-    unknown:"Vi kan inte direkt observera varje detalj i explosionens ursprungliga förlopp.",
-    confidence:"Avståndet är uppskattat; supernovan dokumenterades år 1054.",
-    description:"En supernovarest som innehåller Krabbpulsaren."
-  },
-  {
-    id:"m13", name:"Herkuleshopen – M13",
-    ra:16.695, dec:36.46, distance:22200,
-    type:"Klotformig stjärnhop", color:"#c59cff",
-    observed:"Vi ser en tät samling av gamla stjärnor.",
-    inferred:"Stjärnorna är gravitationellt bundna i en klotformig hop.",
-    unknown:"Enskilda stjärnors fullständiga historier är inte kända.",
-    confidence:"Avståndet är ungefärligt.",
-    description:"En välkänd klotformig stjärnhop i Herkules."
-  },
-  {
-    id:"sagittarius", name:"Sagittarius A*",
-    ra:17.761, dec:-29.007,
-    distance:26000,
-    type:"Supermassivt svart hål", color:"#c59cff",
-    observed:"Vi observerar stjärnors banor, radiostrålning och omgivande materia.",
-    inferred:"Stjärnornas banor visar att en mycket stor massa finns koncentrerad i ett litet område.",
-    unknown:"Vi kan inte direkt observera dess exakta tillstånd just nu.",
-    confidence:"Massan är mycket väl begränsad av stjärnornas banor; avståndet är ungefärligt.",
-    description:"Det supermassiva svarta hålet i Vintergatans centrum."
-  },
-  {
-    id:"lmc", name:"Stora magellanska molnet",
-    ra:5.39, dec:-69.75,
-    distance:160000,
-    type:"Dvärggalax", color:"#c59cff",
-    observed:"Vi ser stjärnor, gas och stjärnbildande områden.",
-    inferred:"Galaxen samverkar gravitationellt med Vintergatan.",
-    unknown:"Dess långsiktiga utveckling påverkas av komplicerade gravitationella processer.",
-    confidence:"Avståndet är relativt väl bestämt men avrundat här.",
-    description:"En mindre galax som kretsar i Vintergatans närhet."
-  },
-  {
-    id:"andromeda", name:"Andromedagalaxen",
-    ra:.712, dec:41.27,
-    distance:2500000,
-    type:"Spiralgalax", color:"#c59cff",
-    observed:"Vi ser galaxens stjärnor, gas, stoft och struktur.",
-    inferred:"Den är en stor galax som rör sig i riktning mot Vintergatan.",
-    unknown:"Detaljerna i den framtida sammansmältningen är beroende av flera faktorer.",
-    confidence:"Avståndet är ungefärligt; galaxen ligger cirka 2,5 miljoner ljusår bort.",
-    description:"En stor spiralgalax i vår kosmiska närhet."
-  },
-  {
-    id:"m87", name:"M87",
-    ra:12.514, dec:12.39,
-    distance:53500000,
-    type:"Elliptisk galax med svart hål", color:"#c59cff",
-    observed:"Vi ser en stor elliptisk galax och en kraftfull jetstråle från dess centrala område.",
-    inferred:"Observationer visar att galaxens centrum innehåller ett supermassivt svart hål.",
-    unknown:"Vi ser inte dess exakta tillstånd i detta ögonblick.",
-    confidence:"Avståndet är grovt avrundat i denna version.",
-    description:"Galaxen vars centrala svarta hål avbildades av Event Horizon Telescope."
-  }
+"use strict";
+
+/* Grundkatalog. Avstånd och koordinater är ungefärliga och avrundade. */
+const baseObjects = [
+ {id:"chum",name:"Chum / 61 Cygni A",type:"Stjärna",ra:316.75,dec:38.75,ly:11.4,color:"#f5c77e",note:"En orange dvärgstjärna i dubbelstjärnesystemet 61 Cygni. Chum är vårt informella namn."},
+ {id:"sirius",name:"Sirius",type:"Stjärna",ra:101.29,dec:-16.72,ly:8.6,color:"#dcecff",note:"Nattens ljusstarkaste stjärna sedd från jorden."},
+ {id:"proxima",name:"Proxima Centauri",type:"Stjärna",ra:217.43,dec:-62.68,ly:4.24,color:"#ff9d75",note:"Den närmaste kända stjärnan till solen."},
+ {id:"alpha",name:"Alpha Centauri",type:"Stjärnsystem",ra:219.9,dec:-60.83,ly:4.37,color:"#ffe0a8",note:"Ett närliggande stjärnsystem. Proxima Centauri hör till samma system."},
+ {id:"vega",name:"Vega",type:"Stjärna",ra:279.23,dec:38.78,ly:25,color:"#c6ddff",note:"En ljusstark stjärna i stjärnbilden Lyran."},
+ {id:"polaris",name:"Polaris",type:"Stjärna",ra:37.95,dec:89.26,ly:447,color:"#fff0c6",note:"Polstjärnan ligger nära den norra himmelspolen."},
+ {id:"betelgeuse",name:"Betelgeuse",type:"Stjärna",ra:88.79,dec:7.41,ly:550,color:"#ff9878",note:"En röd superjätte i Orion. Avståndet är osäkert och varierar mellan uppskattningar."},
+ {id:"rigel",name:"Rigel",type:"Stjärna",ra:78.63,dec:-8.2,ly:860,color:"#b9d7ff",note:"En blå superjätte i Orion."},
+ {id:"deneb",name:"Deneb",type:"Stjärna",ra:310.36,dec:45.28,ly:2600,color:"#e1edff",note:"En mycket ljusstark superjätte i Svanen. Avståndsuppskattningen är osäker."},
+ {id:"arcturus",name:"Arcturus",type:"Stjärna",ra:213.92,dec:19.18,ly:36.7,color:"#ffc078",note:"En orange jättestjärna i Björnvaktaren."},
+ {id:"orion",name:"Orionnebulosan",type:"Nebulosa",ra:83.82,dec:-5.39,ly:1344,color:"#ff9dce",note:"Ett stort område där nya stjärnor bildas."},
+ {id:"crab",name:"Krabbnebulosan",type:"Supernovarest",ra:83.63,dec:22.01,ly:6500,color:"#ffb5a1",note:"En supernovarest med en pulsar i centrum."},
+ {id:"m13",name:"Herkuleshopen (M13)",type:"Klotformig stjärnhop",ra:250.42,dec:36.46,ly:22200,color:"#f8dba0",note:"En tät samling av mycket gamla stjärnor."},
+ {id:"sgrA",name:"Sagittarius A*",type:"Supermassivt svart hål",ra:266.42,dec:-29.01,ly:26000,color:"#e8a5ff",note:"Det supermassiva svarta hålet i Vintergatans centrum."},
+ {id:"lmc",name:"Stora magellanska molnet",type:"Dvärggalax",ra:80.89,dec:-69.76,ly:160000,color:"#b5d5ff",note:"En satellitgalax till Vintergatan."},
+ {id:"andromeda",name:"Andromedagalaxen",type:"Galax",ra:10.68,dec:41.27,ly:2500000,color:"#b5cfff",note:"Den stora spiralgalax som är närmast Vintergatan."},
+ {id:"m87",name:"M87",type:"Elliptisk galax",ra:187.71,dec:12.39,ly:53500000,z:0.00428,color:"#d6b8ff",note:"En massiv galax i Virgohopen. Den är känd för bilden av skuggan från sitt centrala svarta hål."}
 ];
+let importedObjects=[];
+let objects=[...baseObjects];
+let selectedId="chum";
 
-const canvas=document.getElementById("sky");
-const ctx=canvas.getContext("2d");
-const select=document.getElementById("objectSelect");
-const search=document.getElementById("search");
-let selected=objects[0];
-let scale=1, offsetX=0, offsetY=0;
-let dragging=false, downX=0, downY=0, lastX=0, lastY=0;
-let moved=false;
-let backgroundStars=[];
-
-function seededRandom() {
-  let seed=91;
-  return function() {
-    seed=(seed*9301+49297)%233280;
-    return seed/233280;
-  };
+/* Hjälpfunktioner */
+const fmt=n=>Number(n).toLocaleString("sv-SE",{maximumFractionDigits:2});
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function distanceText(o){return o.ly==null?"Okänt":fmt(o.ly)+" ljusår";}
+function getObject(id){return objects.find(o=>o.id===id)}
+function selectObject(id){
+ const o=getObject(id);if(!o)return;
+ selectedId=id;renderDetails(o);drawSky();updateTimeObject();
+ document.getElementById("objectDetails").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-const random=seededRandom();
-for(let i=0;i<240;i++) {
-  backgroundStars.push({
-    x:random(),y:random(),
-    r:.3+random()*1.1,
-    a:.2+random()*.65
-  });
-}
+window.selectObject=selectObject;
 
-function project(obj,w,h) {
-  return {x:obj.ra/24*w,y:(90-obj.dec)/180*h};
-}
-
-function resizeCanvas() {
-  const rect=canvas.getBoundingClientRect();
-  const dpr=window.devicePixelRatio||1;
-  canvas.width=rect.width*dpr;
-  canvas.height=rect.height*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawMap();
+function renderDetails(o){
+ const d=document.getElementById("objectDetails");
+ const par=o.parallax?`<div class="stat"><small>Parallax</small><strong>${fmt(o.parallax)} mas</strong></div>`:"";
+ const mag=o.mag!=null?`<div class="stat"><small>Gaia G-magnitud</small><strong>${fmt(o.mag)}</strong></div>`:"";
+ d.innerHTML=`
+ <span class="badge">${escapeHTML(o.type||"Objekt")}</span>
+ <h3 style="margin-top:9px">${escapeHTML(o.name)}</h3>
+ <div class="statgrid">
+  <div class="stat"><small>Avstånd</small><strong>${distanceText(o)}</strong></div>
+  <div class="stat"><small>Position RA</small><strong>${o.ra==null?"Okänd":fmt(o.ra)+"°"}</strong></div>
+  <div class="stat"><small>Deklination</small><strong>${o.dec==null?"Okänd":fmt(o.dec)+"°"}</strong></div>
+  ${par}${mag}
+ </div>
+ <p>${escapeHTML(o.note||"Importerad katalogpost. Kontrollera originalkatalogen för detaljer och mätosäkerhet.")}</p>
+ ${o.source?`<p class="muted">Katalog-ID: ${escapeHTML(o.source)}</p>`:""}
+ <p class="muted">Avstånd och koordinater kan vara avrundade. För importerade poster visas bara värden som kan härledas ur filen.</p>`;
 }
 
-function drawMap() {
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(!w||!h)return;
-
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle="#050a17";
-  ctx.fillRect(0,0,w,h);
-
-  ctx.save();
-  ctx.translate(w/2+offsetX,h/2+offsetY);
-  ctx.scale(scale,scale);
-  ctx.translate(-w/2,-h/2);
-
-  for(const s of backgroundStars) {
-    ctx.beginPath();
-    ctx.fillStyle=`rgba(210,225,255,${s.a})`;
-    ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);
-    ctx.fill();
-  }
-
-  ctx.strokeStyle="rgba(110,150,205,.18)";
-  ctx.lineWidth=1;
-  for(let ra=0;ra<=24;ra+=2) {
-    const x=ra/24*w;
-    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();
-  }
-  for(let dec=-60;dec<=90;dec+=30) {
-    const y=(90-dec)/180*h;
-    ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
-  }
-
-  ctx.fillStyle="rgba(170,190,220,.7)";
-  ctx.font="11px Arial";
-  ctx.fillText("RA 0h",5,15);
-  ctx.fillText("RA 12h",w/2+5,15);
-  ctx.fillText("RA 24h",w-50,15);
-  ctx.fillText("+90°",5,35);
-  ctx.fillText("0°",5,h/2);
-  ctx.fillText("-90°",5,h-8);
-
-  for(const obj of objects) {
-    const p=project(obj,w,h);
-    const chosen=selected&&selected.id===obj.id;
-    const r=chosen?7:(obj.id==="chum"?6:4);
-
-    if(chosen||obj.id==="chum") {
-      ctx.beginPath();
-      ctx.arc(p.x,p.y,r+6,0,Math.PI*2);
-      ctx.strokeStyle=obj.id==="chum"?"#ffd98a":"#8dcaff";
-      ctx.lineWidth=1.5;
-      ctx.stroke();
-    }
-
-    ctx.beginPath();
-    ctx.fillStyle=obj.color;
-    ctx.shadowColor=obj.color;
-    ctx.shadowBlur=chosen?17:7;
-    ctx.arc(p.x,p.y,r,0,Math.PI*2);
-    ctx.fill();
-    ctx.shadowBlur=0;
-
-    ctx.fillStyle=obj.id==="chum"?"#ffd98a":"#dce6fb";
-    ctx.font=obj.id==="chum"?"bold 12px Arial":"11px Arial";
-    ctx.fillText(obj.name,p.x+9,p.y-8);
-  }
-
-  ctx.restore();
+/* Stjärnkarta: RA på x-axeln, deklination på y-axeln. */
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+let view={scale:1,panX:0,panY:0},drag=null;
+function resizeCanvas(){
+ const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);drawSky();
 }
-
-function populateSelects() {
-  [select,
-   document.getElementById("compare1"),
-   document.getElementById("compare2"),
-   document.getElementById("compare3")
-  ].forEach((el,index)=>{
-    el.innerHTML="";
-    objects.forEach(obj=>{
-      const option=document.createElement("option");
-      option.value=obj.id;
-      option.textContent=obj.name;
-      el.appendChild(option);
-    });
-    if(index===0)el.value=selected.id;
-  });
-
-  document.getElementById("compare1").value="chum";
-  document.getElementById("compare2").value="sagittarius";
-  document.getElementById("compare3").value="andromeda";
+function project(o,w,h){
+ let x=(o.ra/360)*w,y=((90-o.dec)/180)*h;
+ x=(x-w/2)*view.scale+w/2+view.panX;
+ y=(y-h/2)*view.scale+h/2+view.panY;
+ return{x,y};
 }
-
-function showObject(obj) {
-  selected=obj;
-  drawMap();
-
-  document.getElementById("objectDetails").innerHTML=`
-    <h3>${obj.name}</h3>
-    <div class="grid">
-      <div class="metric"><strong>${obj.distance.toLocaleString("sv-SE")}</strong>ljusår, ungefär</div>
-      <div class="metric"><strong>${obj.type}</strong>Objektets typ</div>
-      <div class="metric"><strong>${obj.ra.toFixed(3)} h</strong>Rektascension</div>
-      <div class="metric"><strong>${obj.dec.toFixed(2)}°</strong>Deklination</div>
-    </div>
-    <p>${obj.description}</p>
-    <hr>
-    <h3>Vad vet vi?</h3>
-    <span class="status good">Observerat</span>
-    <p>${obj.observed}</p>
-    <span class="status estimate">Beräknat / härlett</span>
-    <p>${obj.inferred}</p>
-    <span class="status unknown">Inte direkt känt</span>
-    <p>${obj.unknown}</p>
-    <p class="small"><strong>Osäkerhet:</strong> ${obj.confidence}</p>
-  `;
-
-  select.value=obj.id;
-  document.getElementById("timeObject").textContent=obj.name;
-  updateTime();
+function drawSky(){
+ if(!canvas.width)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#050a15";ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle="rgba(110,145,190,.18)";ctx.lineWidth=1;
+ for(let i=0;i<=12;i++){let x=i*w/12;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let i=0;i<=6;i++){let y=i*h/6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ // Små bakgrundsstjärnor, deterministiskt placerade
+ for(let i=0;i<150;i++){
+  let x=((i*7919)%997)/997*w,y=((i*3571)%991)/991*h;
+  ctx.fillStyle=`rgba(210,225,255,${.18+((i*13)%60)/100})`;
+  ctx.beginPath();ctx.arc(x,y,(i%5===0)?1.2:.65,0,Math.PI*2);ctx.fill();
+ }
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ objects.forEach(o=>{
+  if(o.ra==null||o.dec==null)return;
+  if(q&&!(`${o.name} ${o.type} ${o.source||""}`.toLowerCase().includes(q)))return;
+  const p=project(o,w,h);if(p.x<-20||p.x>w+20||p.y<-20||p.y>h+20)return;
+  const chosen=o.id===selectedId;
+  ctx.beginPath();ctx.arc(p.x,p.y,chosen?7:4.3,0,Math.PI*2);
+  ctx.fillStyle=o.color||"#dce7ff";ctx.shadowColor=o.color||"#fff";ctx.shadowBlur=chosen?18:8;ctx.fill();ctx.shadowBlur=0;
+  if(chosen){ctx.beginPath();ctx.arc(p.x,p.y,12,0,Math.PI*2);ctx.strokeStyle="#f4d58a";ctx.lineWidth=1.5;ctx.stroke()}
+  if(chosen||view.scale>1.4){ctx.font="12px system-ui";ctx.fillStyle="#edf2ff";ctx.fillText(o.name,p.x+9,p.y-8)}
+ });
+ ctx.fillStyle="#8fa3c4";ctx.font="11px system-ui";
+ ctx.fillText("RA 0°",5,h-9);ctx.fillText("RA 180°",w/2-25,h-9);ctx.fillText("RA 360°",w-55,h-9);
 }
-
-function selectObject(id) {
-  const obj=objects.find(o=>o.id===id);
-  if(obj) {
-    showObject(obj);
-    document.getElementById("kartan").scrollIntoView({behavior:"smooth"});
-  }
-}
-
-select.addEventListener("change",()=>{
-  const obj=objects.find(o=>o.id===select.value);
-  if(obj)showObject(obj);
-});
-
-search.addEventListener("input",()=>{
-  const q=search.value.toLowerCase().trim();
-  if(!q)return;
-  const obj=objects.find(o=>o.name.toLowerCase().includes(q));
-  if(obj)showObject(obj);
-});
-
-function updateTime() {
-  const year=Number(document.getElementById("obsYear").value);
-  if(!Number.isFinite(year))return;
-
-  const result=year-selected.distance;
-  const rounded=Math.round(result);
-
-  document.getElementById("emissionYear").textContent=
-    rounded.toLocaleString("sv-SE");
-
-  document.getElementById("timeExplanation").textContent=
-    `Om vi observerar ${selected.name} år ${year.toLocaleString("sv-SE")},
-    ser vi ungefär ljus som lämnade objektet omkring år
-    ${rounded.toLocaleString("sv-SE")}. Detta beskriver det observerade
-    förflutna, inte en direkt observation av objektets tillstånd just nu.`;
-}
-
-const obsYear=document.getElementById("obsYear");
-const yearSlider=document.getElementById("yearSlider");
-
-obsYear.addEventListener("input",()=>{
-  const y=Number(obsYear.value);
-  if(y>=1000&&y<=2500)yearSlider.value=y;
-  document.getElementById("sliderValue").textContent=obsYear.value;
-  updateTime();
-});
-
-yearSlider.addEventListener("input",()=>{
-  obsYear.value=yearSlider.value;
-  document.getElementById("sliderValue").textContent=yearSlider.value;
-  updateTime();
-});
-
-function compareObjects() {
-  const ids=[
-    document.getElementById("compare1").value,
-    document.getElementById("compare2").value,
-    document.getElementById("compare3").value
-  ];
-  const year=Number(obsYear.value);
-  const chosen=ids.map(id=>objects.find(o=>o.id===id)).filter(Boolean);
-
-  document.getElementById("comparison").innerHTML=chosen.map(obj=>{
-    const emission=Math.round(year-obj.distance);
-    return `
-      <div class="compare-card">
-        <h3>${obj.name}</h3>
-        <p><strong>Avstånd:</strong> ${obj.distance.toLocaleString("sv-SE")} ljusår</p>
-        <p><strong>Ljusets ungefärliga avfärdsår:</strong></p>
-        <div class="big-year">${emission.toLocaleString("sv-SE")}</div>
-        <p class="small">${obj.type}</p>
-      </div>
-    `;
-  }).join("");
-}
-
-function zoomMap(factor) {
-  scale=Math.min(5,Math.max(.6,scale*factor));
-  drawMap();
-}
-
-function resetMap() {
-  scale=1;offsetX=0;offsetY=0;
-  drawMap();
-}
-
-function pointerPos(e) {
-  const r=canvas.getBoundingClientRect();
-  return {x:e.clientX-r.left,y:e.clientY-r.top};
-}
-
-canvas.addEventListener("pointerdown",e=>{
-  dragging=true;
-  moved=false;
-  downX=lastX=e.clientX;
-  downY=lastY=e.clientY;
-  canvas.setPointerCapture(e.pointerId);
-});
-
+function canvasPoint(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);drag={...canvasPoint(e),startX:view.panX,startY:view.panY,moved:false}});
 canvas.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const dx=e.clientX-lastX;
-  const dy=e.clientY-lastY;
-  if(Math.hypot(e.clientX-downX,e.clientY-downY)>5)moved=true;
-  offsetX+=dx;
-  offsetY+=dy;
-  lastX=e.clientX;
-  lastY=e.clientY;
-  drawMap();
+ if(!drag)return;const p=canvasPoint(e),dx=p.x-drag.x,dy=p.y-drag.y;
+ if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;
+ view.panX=drag.startX+dx;view.panY=drag.startY+dy;drawSky();
 });
-
 canvas.addEventListener("pointerup",e=>{
-  if(!dragging)return;
-  dragging=false;
-
-  if(!moved) {
-    const pos=pointerPos(e);
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    const x=(pos.x-w/2-offsetX)/scale+w/2;
-    const y=(pos.y-h/2-offsetY)/scale+h/2;
-
-    let nearest=null,best=Infinity;
-    for(const obj of objects) {
-      const p=project(obj,w,h);
-      const d=Math.hypot(p.x-x,p.y-y);
-      if(d<best){best=d;nearest=obj;}
-    }
-    if(nearest&&best<28)showObject(nearest);
-  }
+ if(!drag)return;const p=canvasPoint(e);
+ if(!drag.moved){
+  let best=null,dist=20;
+  objects.forEach(o=>{if(o.ra==null||o.dec==null)return;const a=project(o,canvas.clientWidth,canvas.clientHeight),d=Math.hypot(a.x-p.x,a.y-p.y);if(d<dist){best=o;dist=d}});
+  if(best)selectObject(best.id);
+ }
+ drag=null;
 });
-
 canvas.addEventListener("wheel",e=>{
-  e.preventDefault();
-  zoomMap(e.deltaY<0?1.12:.89);
+ e.preventDefault();const old=view.scale;view.scale=Math.max(.65,Math.min(5,view.scale*(e.deltaY<0?1.12:.89)));
+ const p=canvasPoint(e),factor=view.scale/old;
+ view.panX=p.x-(p.x-view.panX)*factor;view.panY=p.y-(p.y-view.panY)*factor;drawSky();
 },{passive:false});
-
+document.getElementById("resetView").onclick=()=>{view={scale:1,panX:0,panY:0};drawSky()};
+document.getElementById("showAll").onclick=()=>{document.getElementById("search").value="";drawSky()};
+document.getElementById("search").addEventListener("input",drawSky);
 window.addEventListener("resize",resizeCanvas);
 
-populateSelects();
-resizeCanvas();
-showObject(selected);
-compareObjects();
-</script>
+/* Tidsmaskin */
+function lookbackFromRedshift(z){
+ // Flat Lambda-CDM, ungefärliga parametrar: H0=67,4 km/s/Mpc, Omega_m=0,315.
+ // Integrerar dt/dz = 1/((1+z)H(z)).
+ const H0=67.4,Om=0.315,Ol=0.685;
+ const H0perYear=H0/(3.085677581e19)*31557600;
+ const steps=1200, dz=z/steps;
+ let sum=0;
+ for(let i=0;i<=steps;i++){
+  const zz=i*dz;
+  const E=Math.sqrt(Om*Math.pow(1+zz,3)+Ol);
+  const f=1/((1+zz)*H0perYear*E);
+  sum+=(i===0||i===steps?1:(i%2===0?2:4))*f;
+ }
+ return sum*dz/3;
+}
+function updateTimeObject(){
+ const id=document.getElementById("timeObject").value||selectedId;
+ const o=getObject(id);if(!o)return;
+ const year=Number(document.getElementById("yearInput").value)||2026;
+ const box=document.getElementById("timeResult");
+ if(o.z!=null&&o.z>0){
+  const lookback=lookbackFromRedshift(o.z);
+  box.innerHTML=`<div class="stat"><small>Uppskattad ljusrestid enligt enkel kosmologisk modell</small><strong>${fmt(lookback/1e6)} miljoner år</strong></div>
+  <div class="stat"><small>Året ljuset ungefär började sin resa</small><strong>${fmt(year-lookback)} år</strong></div>
+  <p class="muted">Beräkningen använder rödförskjutning z = ${o.z} och en förenklad standardmodell för universums expansion. Modellparametrar och mätosäkerheter påverkar resultatet.</p>`;
+ }else if(o.ly!=null){
+  const travel=o.ly;
+  const emission=year-travel;
+  const qualifier=o.ly>100000?"För ett så avlägset objekt är detta en grov pedagogisk uppskattning. Universums expansion gör att dagens avstånd inte direkt motsvarar ljusets restid.":"För ett närliggande objekt är detta en användbar approximation: ett ljusår motsvarar ungefär ett års färd för ljuset.";
+  box.innerHTML=`<div class="stat"><small>Uppskattad ljusrestid</small><strong>${fmt(travel)} år</strong></div>
+  <div class="stat"><small>Året ljuset ungefär lämnade objektet</small><strong>${fmt(emission)}</strong></div>
+  <p class="muted">${qualifier}</p>`;
+ }else{
+  box.innerHTML="<p class='warn'>Det finns inget avstånd registrerat för det här objektet. Tidsresan kan därför inte beräknas ännu.</p>";
+ }
+}
+function updateTimeObjectList(){
+ const sel=document.getElementById("timeObject"),old=sel.value;
+ sel.innerHTML=objects.map(o=>`<option value="${escapeHTML(o.id)}">${escapeHTML(o.name)}</option>`).join("");
+ sel.value=getObject(old)?old:(getObject(selectedId)?selectedId:objects[0].id);
+ updateTimeObject();
+}
+document.getElementById("yearInput").addEventListener("input",()=>{
+ const y=Number(document.getElementById("yearInput").value);
+ if(y>=1800&&y<=2026)document.getElementById("yearSlider").value=y;
+ updateTimeObject();
+});
+document.getElementById("yearSlider").addEventListener("input",e=>{
+ document.getElementById("yearInput").value=e.target.value;updateTimeObject();
+});
+document.getElementById("timeObject").addEventListener("change",updateTimeObject);
 
+/* CSV-import. Stöd för vanliga Gaia DR3-kolumnnamn. */
+function parseCSV(text){
+ const first=text.split(/\r?\n/,1)[0];
+ const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
+ const rows=[];let row=[],field="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i],next=text[i+1];
+  if(c==='"'&&quoted&&next==='"'){field+='"';i++}
+  else if(c==='"'){quoted=!quoted}
+  else if(c===delimiter&&!quoted){row.push(field);field=""}
+  else if((c==="\n"||c==="\r")&&!quoted){
+   if(c==="\r"&&next==="\n")i++;
+   row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field="";
+  }else field+=c;
+ }
+ row.push(field);if(row.some(v=>v.trim()))rows.push(row);
+ if(rows.length<2)return [];
+ const headers=rows[0].map(x=>x.trim().toLowerCase().replace(/^"|"$/g,""));
+ return rows.slice(1).map(r=>Object.fromEntries(headers.map((h,i)=>[h,(r[i]||"").trim()])));
+}
+function findVal(row,names){
+ for(const name of names){if(row[name]!=null&&row[name]!=="")return row[name]}
+ return null;
+}
+function num(v){if(v==null)return null;const n=Number(String(v).replace(",", "."));return Number.isFinite(n)?n:null}
+function importCSV(){
+ const file=document.getElementById("csvFile").files[0],status=document.getElementById("catalogStatus");
+ if(!file){status.textContent="Välj en CSV-fil först.";return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const rows=parseCSV(String(reader.result));
+   const parsed=rows.map((r,i)=>{
+    const ra=num(findVal(r,["ra","ra_icrs","ra_deg"]));
+    const dec=num(findVal(r,["dec","dec_icrs","dec_deg"]));
+    if(ra==null||dec==null||ra<0||ra>360||dec< -90||dec>90)return null;
+    const plx=num(findVal(r,["parallax","parallax_mas","plx"]));
+    const ly=plx&&plx>0?3261.56/plx:null;
+    const source=findVal(r,["source_id","designation","id"])||`CSV-${i+1}`;
+    const name=findVal(r,["name","designation","source_id"])||`Importerad stjärna ${i+1}`;
+    return{id:"csv-"+String(source).replace(/[^a-z0-9]/gi,"").slice(-24)+"-"+i,name,type:"Importerad katalogpost",ra,dec,ly,parallax:plx,mag:num(findVal(r,["phot_g_mean_mag","g_mag","mag"])),color:"#a8e6c1",source,note:ly?`Avstånd beräknat från parallax ${fmt(plx)} mas. Detta är en förenklad omräkning; kontrollera parallaxens osäkerhet och kvalitet i originalkatalogen.`:"Position importerad. Parallax eller avstånd saknas, så avståndet visas som okänt."};
+   }).filter(Boolean);
+   if(!parsed.length){status.textContent="Inga giltiga rader hittades. Kontrollera att filen har RA och Dec i grader.";return}
+   importedObjects=parsed;
+   objects=[...baseObjects,...importedObjects];
+   status.textContent=`Klart: ${parsed.length} objekt importerades. De visas nu på kartan och i tidsmaskinen.`;
+   updateTimeObjectList();drawSky();
+  }catch(err){status.textContent="Kunde inte läsa filen: "+err.message}
+ };
+ reader.readAsText(file);
+}
+document.getElementById("importBtn").addEventListener("click",importCSV);
+document.getElementById("clearImported").addEventListener("click",()=>{
+ importedObjects=[];objects=[...baseObjects];
+ document.getElementById("catalogStatus").textContent="Importerade objekt har tagits bort.";
+ updateTimeObjectList();drawSky();if(!getObject(selectedId))selectObject("chum");
+});
+
+/* Starta sidan */
+renderDetails(getObject(selectedId));
+updateTimeObjectList();
+resizeCanvas();
+</script>
 </body>
 </html>
