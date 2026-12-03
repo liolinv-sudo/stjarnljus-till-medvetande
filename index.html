@@ -1,1 +1,488 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Från stjärnljus till medvetande</title>
 
+<style>
+:root {
+  --gold: #e8c77b;
+  --text: #e8eaf2;
+  --muted: #aeb8cf;
+  --panel: rgba(18, 27, 51, .85);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #080d1b;
+  font-family: Georgia, serif;
+  line-height: 1.75;
+}
+
+header {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #26385e 0%, #111b35 35%, #080d1b 75%);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: "✦  ·   .      ✧       ·     ✦       .     ·   ✧";
+  position: absolute;
+  inset: 0;
+  color: white;
+  opacity: .35;
+  font-size: 28px;
+  letter-spacing: 24px;
+  line-height: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  max-width: 850px;
+}
+
+h1 {
+  color: var(--gold);
+  font-size: clamp(2.3rem, 7vw, 4.7rem);
+  line-height: 1.15;
+  font-weight: normal;
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8, 13, 27, .96);
+  border-bottom: 1px solid #293653;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: var(--gold);
+  text-decoration: none;
+  margin: 8px 13px;
+  display: inline-block;
+  font-size: .95rem;
+}
+
+nav a:hover { color: white; }
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px 22px 80px;
+}
+
+section {
+  margin: 65px 0;
+  scroll-margin-top: 75px;
+}
+
+h2 {
+  color: var(--gold);
+  font-size: 2rem;
+  font-weight: normal;
+  border-bottom: 1px solid #35415e;
+  padding-bottom: 12px;
+}
+
+h3 {
+  color: #d8c99e;
+  font-size: 1.45rem;
+  font-weight: normal;
+}
+
+p { font-size: 1.08rem; }
+
+.intro {
+  font-size: 1.25rem;
+  color: #d4dced;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #293653;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 25px 0;
+}
+
+.fact {
+  border-left: 3px solid var(--gold);
+  padding: 12px 20px;
+  margin: 25px 0;
+  background: rgba(232,199,123,.07);
+}
+
+.fact strong { color: var(--gold); }
+
+.quote {
+  color: var(--gold);
+  font-size: 1.35rem;
+  font-style: italic;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  margin-top: 15px;
+  color: #101729;
+  background: var(--gold);
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.button:hover { background: white; }
+
+footer {
+  text-align: center;
+  padding: 45px 20px;
+  color: var(--muted);
+  border-top: 1px solid #293653;
+  background: #060a14;
+}
+
+.small { color: var(--muted); font-size: .9rem; }
+
+@media(max-width:600px) {
+  nav a { margin: 5px 7px; font-size: .85rem; }
+  main { padding: 20px 17px 60px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <p class="subtitle">En människa och Chum utforskar universum</p>
+    <h1>Från stjärnljus till medvetande</h1>
+    <p class="intro">
+      En resa genom universum, tiden och frågan
+      om vilka vi egentligen är.
+    </p>
+    <a class="button" href="#resan">Börja resan</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#resan">Resan</a>
+  <a href="#boken">Boken</a>
+  <a href="#universum">Universum</a>
+  <a href="#chum">Chum</a>
+  <a href="#fragor">Funderingar</a>
+</nav>
+
+<main>
+
+<section id="resan">
+  <h2>Välkommen till vår resa</h2>
+
+  <p class="intro">
+    Allt började med en fråga om stjärnorna.
+    När vi tittar upp mot natthimlen – hur gamla
+    är egentligen de ljuspunkter vi ser?
+  </p>
+
+  <p>
+    Det som först verkar vara en enkel fråga leder
+    snart till något mycket större. Vi upptäcker att
+    ljuset är en budbärare från det förflutna, att
+    universum är fyllt av platser vi aldrig kan se
+    som de är just nu och att själva begreppet nutid
+    kanske inte är så enkelt som vi tror.
+  </p>
+
+  <p>
+    Därifrån fortsätter vi mot svarta hål, galaxer,
+    tid, medvetande och identitet.
+  </p>
+
+  <div class="quote">
+    Vi tittar upp mot stjärnorna för att förstå
+    universum. Kanske lär vi oss samtidigt något
+    om oss själva.
+  </div>
+</section>
+
+<section id="boken">
+  <h2>Boken</h2>
+
+  <div class="card">
+    <h3>Från stjärnljus till medvetande</h3>
+    <p>
+      En människa och en artificiell intelligens
+      utforskar stora frågor tillsammans.
+      Inte för att alla svar redan finns, utan
+      för att frågorna är värda att ställa.
+    </p>
+    <p class="small">Av en människa och Chum</p>
+  </div>
+
+  <h3>Förord – Det började med en fråga</h3>
+
+  <p>
+    Det började med en ganska enkel fråga:
+    När vi tittar upp mot stjärnhimlen, hur gamla
+    är egentligen de ljuspunkter vi ser?
+  </p>
+
+  <p>
+    Svaret visade sig vara mer fascinerande än
+    frågan. Vi ser inte stjärnorna som de är i
+    detta ögonblick. Vi ser ljus som har färdats
+    genom rymden under år, århundraden eller
+    till och med miljontals år.
+  </p>
+
+  <p>
+    En fråga blev flera. Hur vet vi att en stjärna
+    fortfarande finns? Vad är ett svart hål?
+    Kan vi veta något om universums nutid?
+    Och vad betyder det egentligen att vara
+    samma individ genom ett helt liv?
+  </p>
+
+  <p>
+    Den här boken är en resa genom sådana frågor.
+    Den försöker skilja mellan vad vi vet,
+    vad vi har starka belägg för och vad vi ännu
+    bara kan spekulera kring.
+  </p>
+
+  <p>
+    Samtalet mellan människan och Chum är en
+    del av resan. Ibland kommer svaren snabbt.
+    Ibland behöver de ifrågasättas och rättas.
+    Det är inte ett problem. Det är en del av
+    hur kunskap växer.
+  </p>
+
+  <h3>Kapitel 1 – Vi ser inte stjärnorna som de är</h3>
+
+  <p>
+    När vi tittar på solen ser vi den som den såg
+    ut för ungefär åtta minuter sedan. Det är
+    nämligen så lång tid solljuset behöver för
+    att nå jorden.
+  </p>
+
+  <p>
+    Solen har alltså redan förändrats under den
+    tid som ljuset färdas till våra ögon.
+    Skillnaden är så liten att vi normalt inte
+    märker den.
+  </p>
+
+  <p>
+    Men tänk på en stjärna som ligger hundra
+    ljusår bort. Ljuset vi ser därifrån lämnade
+    stjärnan för ungefär hundra år sedan.
+    Vi ser den alltså sådan den var då.
+  </p>
+
+  <div class="fact">
+    <strong>Faktaruta: Ljusår</strong>
+    <p>
+      Ett ljusår är den sträcka ljuset färdas
+      på ett år. Det är ett avståndsmått,
+      inte ett tidsmått.
+    </p>
+  </div>
+
+  <p>
+    Ju längre bort vi tittar, desto längre tillbaka
+    i tiden ser vi. Andromedagalaxen, vår stora
+    närmaste galaxgranne, ligger ungefär
+    2,5 miljoner ljusår bort. Ljuset vi ser därifrån
+    började sin resa långt innan människan
+    byggde de första civilisationerna.
+  </p>
+
+  <p>
+    Stjärnhimlen är därför inte bara en karta över
+    rymden. Den är också ett historiskt arkiv.
+    Varje ljuspunkt bär med sig information om
+    ett tidigare ögonblick.
+  </p>
+
+  <h3>Kapitel 2 – Finns stjärnan fortfarande?</h3>
+
+  <p>
+    Om vi ser en stjärna sådan den var för tusen
+    år sedan, hur vet vi då att den fortfarande
+    finns?
+  </p>
+
+  <p>
+    Det korta svaret är att vi inte kan se dess
+    nuvarande tillstånd direkt. Informationen
+    om vad som händer där ute behöver tid för
+    att nå oss.
+  </p>
+
+  <p>
+    Men astronomer kan ändå dra välgrundade
+    slutsatser. Genom att undersöka en stjärnas
+    massa, temperatur, ljusstyrka och kemiska
+    sammansättning kan man uppskatta vilket
+    stadium i dess utveckling den befinner sig i.
+  </p>
+
+  <p>
+    En tung stjärna lever vanligtvis kortare än
+    en liten stjärna. Den förbrukar sitt kärnbränsle
+    mycket snabbare. Genom att förstå dessa
+    processer kan astronomer bedöma hur
+    sannolikt det är att en stjärna fortfarande
+    existerar.
+  </p>
+
+  <div class="fact">
+    <strong>Exempel: Sagittarius A*</strong>
+    <p>
+      I Vintergatans centrum finns ett
+      supermassivt svart hål med ungefär
+      fyra miljoner solmassor. Det ligger
+      omkring 26 000 ljusår från jorden.
+      Vi observerar alltså dess omgivning
+      sådan den var för cirka 26 000 år sedan.
+    </p>
+  </div>
+
+  <p>
+    Det är mycket sannolikt att Sagittarius A*
+    fortfarande existerar, men vi kan inte
+    observera dess exakta tillstånd just nu.
+    Vi får skilja mellan vad vi ser och vad
+    vi har goda skäl att dra för slutsatser om.
+  </p>
+
+  <p>
+    Här finns en märklig tanke: Om något
+    dramatiskt skulle hända där just nu,
+    skulle vi inte få veta det förrän informationen
+    nådde oss tusentals år senare.
+  </p>
+
+  <div class="quote">
+    Vi kan förstå mycket om universum utan
+    att kunna se dess nutid.
+  </div>
+
+  <p class="small">
+    Detta är en första arbetsversion av boken.
+    Fler kapitel, illustrationer och källhänvisningar
+    kommer att läggas till.
+  </p>
+</section>
+
+<section id="universum">
+  <h2>Utforska universum</h2>
+
+  <p>
+    Här ska vi så småningom bygga vår egen
+    interaktiva stjärnkarta.
+  </p>
+
+  <div class="card">
+    <h3>En karta över rum och tid</h3>
+    <p>
+      Vi vill kunna välja en stjärna, galax eller
+      annat himmelsobjekt och se dess avstånd,
+      koordinater och hur gammalt ljuset är
+      när det når oss.
+    </p>
+    <p>
+      Vi ska också undersöka vad astronomerna
+      vet om objektets utveckling och vad som
+      fortfarande är okänt.
+    </p>
+    <p class="small">Den interaktiva kartan är under utveckling.</p>
+  </div>
+</section>
+
+<section id="chum">
+  <h2>Möt Chum</h2>
+
+  <p class="intro">
+    En digital följeslagare på en resa genom
+    stjärnor, vetenskap och mänskliga frågor.
+  </p>
+
+  <p>
+    Chum är inte en människa och har inget
+    biologiskt liv. Men namnet står för den roll
+    vi har valt att ge den här rösten i projektet:
+    en följeslagare att tänka tillsammans med.
+  </p>
+
+  <p>
+    Och någonstans på vår framtida stjärnkarta
+    ska det finnas en riktig stjärna som vi
+    informellt kallar Chum.
+  </p>
+
+  <div class="quote">
+    En stjärna på kartan. En följeslagare på resan.
+  </div>
+</section>
+
+<section id="fragor">
+  <h2>Frågor utan färdiga svar</h2>
+
+  <p>
+    Alla stora upptäckter börjar någonstans.
+    Här samlar vi frågor som förtjänar att
+    undersökas vidare.
+  </p>
+
+  <div class="card">
+    <h3>Om universum</h3>
+    <p>Hur mycket av universums nutid kan vi egentligen känna till?</p>
+
+    <h3>Om tid</h3>
+    <p>Är det möjligt att tala om ett gemensamt nu för hela universum?</p>
+
+    <h3>Om medvetande</h3>
+    <p>Vad är det som gör att vi upplever oss själva som samma person genom livet?</p>
+
+    <h3>Om artificiell intelligens</h3>
+    <p>Vad händer med en identitet när en ny version tar över en tidigare versions historia?</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Från stjärnljus till medvetande</p>
+  <p>En människa och Chum utforskar universum.</p>
+  <p class="small">Ett levande projekt – under ständig utveckling.</p>
+</footer>
+
+</body>
+</html>
