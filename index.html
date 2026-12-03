@@ -4,485 +4,848 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Från stjärnljus till medvetande</title>
-
 <style>
 :root {
-  --gold: #e8c77b;
-  --text: #e8eaf2;
-  --muted: #aeb8cf;
-  --panel: rgba(18, 27, 51, .85);
+  --bg: #080d1b;
+  --panel: #111a2e;
+  --panel2: #17233b;
+  --text: #edf2ff;
+  --muted: #aab7d2;
+  --gold: #ffd98a;
+  --blue: #8dcaff;
+  --line: #293957;
 }
-
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0;
   color: var(--text);
-  background: #080d1b;
-  font-family: Georgia, serif;
-  line-height: 1.75;
-}
-
-header {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 50px 20px;
   background:
-    radial-gradient(ellipse at 50% 35%, #26385e 0%, #111b35 35%, #080d1b 75%);
-  position: relative;
-  overflow: hidden;
+    radial-gradient(ellipse at 50% 0%, #1c2a49 0%, transparent 55%),
+    var(--bg);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65;
 }
-
-header::before {
-  content: "✦  ·   .      ✧       ·     ✦       .     ·   ✧";
-  position: absolute;
-  inset: 0;
-  color: white;
-  opacity: .35;
-  font-size: 28px;
-  letter-spacing: 24px;
-  line-height: 3;
-  overflow: hidden;
-  pointer-events: none;
+header {
+  text-align: center;
+  padding: 65px 20px 45px;
+  background: linear-gradient(180deg, #111d36, transparent);
 }
-
-.hero {
-  position: relative;
-  max-width: 850px;
-}
-
-h1 {
+header h1 {
+  font-size: clamp(2rem, 6vw, 3.8rem);
   color: var(--gold);
-  font-size: clamp(2.3rem, 7vw, 4.7rem);
   line-height: 1.15;
-  font-weight: normal;
+  margin: 0 0 15px;
 }
-
-.subtitle {
-  font-size: 1.3rem;
+header p {
   color: var(--muted);
-  font-style: italic;
+  font-size: 1.15rem;
+  max-width: 700px;
+  margin: auto;
 }
-
 nav {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(8, 13, 27, .96);
-  border-bottom: 1px solid #293653;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
   padding: 12px;
-  text-align: center;
+  background: rgba(8,13,27,.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(10px);
 }
-
 nav a {
-  color: var(--gold);
+  color: var(--blue);
   text-decoration: none;
-  margin: 8px 13px;
-  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
   font-size: .95rem;
 }
-
-nav a:hover { color: white; }
-
+nav a:hover { background: var(--panel2); }
 main {
-  max-width: 950px;
+  max-width: 1100px;
+  padding: 20px;
   margin: auto;
-  padding: 30px 22px 80px;
 }
-
 section {
-  margin: 65px 0;
-  scroll-margin-top: 75px;
+  margin: 35px 0;
+  padding: clamp(20px, 4vw, 38px);
+  background: rgba(17,26,46,.88);
+  border: 1px solid var(--line);
+  border-radius: 18px;
 }
-
 h2 {
   color: var(--gold);
-  font-size: 2rem;
-  font-weight: normal;
-  border-bottom: 1px solid #35415e;
-  padding-bottom: 12px;
+  font-size: 1.8rem;
+  margin-top: 0;
 }
-
-h3 {
-  color: #d8c99e;
-  font-size: 1.45rem;
-  font-weight: normal;
+h3 { color: var(--blue); }
+p { max-width: 850px; }
+.lead {
+  font-size: 1.15rem;
+  color: #dce6fb;
 }
-
-p { font-size: 1.08rem; }
-
-.intro {
-  font-size: 1.25rem;
-  color: #d4dced;
+.note {
+  background: #1b2942;
+  border-left: 4px solid var(--gold);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin: 20px 0;
 }
-
-.card {
-  background: var(--panel);
-  border: 1px solid #293653;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 25px 0;
+.small { color: var(--muted); font-size: .9rem; }
+button, input, select {
+  font: inherit;
 }
-
-.fact {
-  border-left: 3px solid var(--gold);
-  padding: 12px 20px;
-  margin: 25px 0;
-  background: rgba(232,199,123,.07);
-}
-
-.fact strong { color: var(--gold); }
-
-.quote {
-  color: var(--gold);
-  font-size: 1.35rem;
-  font-style: italic;
-  text-align: center;
-  padding: 30px 15px;
-}
-
-.button {
-  display: inline-block;
-  padding: 12px 24px;
-  margin-top: 15px;
-  color: #101729;
+button {
+  color: #08101e;
   background: var(--gold);
-  text-decoration: none;
-  border-radius: 5px;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
 }
-
-.button:hover { background: white; }
-
+button:hover { filter: brightness(1.1); }
+input, select {
+  color: var(--text);
+  background: #0a1223;
+  border: 1px solid #405274;
+  border-radius: 8px;
+  padding: 10px;
+  max-width: 100%;
+}
+label { color: var(--muted); }
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+.map-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #334565;
+  border-radius: 12px;
+  background: #050a17;
+}
+#sky {
+  display: block;
+  width: 100%;
+  height: 460px;
+  touch-action: none;
+  cursor: grab;
+}
+#sky:active { cursor: grabbing; }
+.map-caption {
+  color: var(--muted);
+  font-size: .88rem;
+  margin-top: 10px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 12px;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.details {
+  background: #0b1427;
+  border: 1px solid #334565;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 18px;
+}
+.details h3 { margin-top: 0; }
+.big-year {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--gold);
+  font-weight: bold;
+}
+.time-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+  align-items: end;
+}
+input[type="range"] { width: 100%; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.gallery a {
+  display: block;
+  padding: 20px;
+  min-height: 140px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #182849, #0b1325);
+  color: var(--text);
+  text-decoration: none;
+}
+.gallery a:hover { border-color: var(--gold); }
+.gallery strong { display: block; color: var(--gold); font-size: 1.1rem; }
 footer {
   text-align: center;
-  padding: 45px 20px;
   color: var(--muted);
-  border-top: 1px solid #293653;
-  background: #060a14;
+  padding: 35px 20px 55px;
 }
-
-.small { color: var(--muted); font-size: .9rem; }
-
+hr { border: 0; border-top: 1px solid var(--line); margin: 25px 0; }
 @media(max-width:600px) {
-  nav a { margin: 5px 7px; font-size: .85rem; }
-  main { padding: 20px 17px 60px; }
+  #sky { height: 380px; }
+  nav { gap: 2px; }
+  nav a { padding: 6px 8px; font-size: .85rem; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="hero">
-    <p class="subtitle">En människa och Chum utforskar universum</p>
-    <h1>Från stjärnljus till medvetande</h1>
-    <p class="intro">
-      En resa genom universum, tiden och frågan
-      om vilka vi egentligen är.
-    </p>
-    <a class="button" href="#resan">Börja resan</a>
-  </div>
+<header id="hem">
+  <h1>Från stjärnljus till medvetande</h1>
+  <p>En resa genom universum, tiden och frågan om vilka vi egentligen är.</p>
 </header>
 
 <nav>
-  <a href="#resan">Resan</a>
+  <a href="#hem">Hem</a>
+  <a href="#kartan">Stjärnkartan</a>
+  <a href="#tidsmaskinen">Tidsmaskinen</a>
   <a href="#boken">Boken</a>
-  <a href="#universum">Universum</a>
   <a href="#chum">Chum</a>
+  <a href="#bilder">Universum</a>
   <a href="#fragor">Funderingar</a>
 </nav>
 
 <main>
 
-<section id="resan">
-  <h2>Välkommen till vår resa</h2>
-
-  <p class="intro">
-    Allt började med en fråga om stjärnorna.
-    När vi tittar upp mot natthimlen – hur gamla
-    är egentligen de ljuspunkter vi ser?
+<section>
+  <h2>En resa som börjar med ljuset</h2>
+  <p class="lead">
+    När vi tittar upp mot stjärnhimlen ser vi inte universum precis
+    som det är just nu. Vi ser ljus som har färdats genom rymden,
+    ibland i några år, ibland i miljontals år.
   </p>
-
   <p>
-    Det som först verkar vara en enkel fråga leder
-    snart till något mycket större. Vi upptäcker att
-    ljuset är en budbärare från det förflutna, att
-    universum är fyllt av platser vi aldrig kan se
-    som de är just nu och att själva begreppet nutid
-    kanske inte är så enkelt som vi tror.
+    Varje ljuspunkt bär på ett meddelande från det förflutna.
+    Men vad kan vi egentligen veta om stjärnorna i dag?
+    Finns de fortfarande? Hur vet vi det? Och vad betyder det
+    att se något som kanske redan har förändrats?
   </p>
-
   <p>
-    Därifrån fortsätter vi mot svarta hål, galaxer,
-    tid, medvetande och identitet.
+    Det här projektet började med en enkel men fascinerande idé:
+    att kunna välja en stjärna och låta tiden bli synlig.
+    Vi ska undersöka avstånd, ljus, astronomi och till sist även
+    medvetandet självt.
+  </p>
+</section>
+
+<section id="kartan">
+  <h2>Stjärnkartan</h2>
+  <p>
+    Här kan du välja några verkliga stjärnor och astronomiska objekt.
+    Kartan använder deras ungefärliga positioner på himlen.
+    Den är en förenklad karta över himmelssfären, inte en karta
+    över objektens avstånd i rymden.
   </p>
 
-  <div class="quote">
-    Vi tittar upp mot stjärnorna för att förstå
-    universum. Kanske lär vi oss samtidigt något
-    om oss själva.
+  <div class="map-controls">
+    <input id="search" type="search" placeholder="Sök stjärna eller objekt...">
+    <button onclick="resetMap()">Återställ kartan</button>
+    <button onclick="zoomMap(1.25)">Zooma in +</button>
+    <button onclick="zoomMap(0.8)">Zooma ut −</button>
+  </div>
+
+  <div class="map-wrap">
+    <canvas id="sky"></canvas>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#fff1b8"></i>Stjärna</span>
+    <span><i class="dot" style="background:#79c9ff"></i>Blå stjärna</span>
+    <span><i class="dot" style="background:#ff9d80"></i>Röd stjärna</span>
+    <span><i class="dot" style="background:#c59cff"></i>Övrigt objekt</span>
+    <span><i class="dot" style="background:#ffd98a"></i>Chum</span>
+  </div>
+
+  <p class="map-caption">
+    Dra i kartan för att flytta den. Använd mushjulet eller zoomknapparna
+    för att ändra skala. På pekskärm kan du dra med fingret.
+    Positionerna är ungefärliga och anges i ekvatoriella koordinater.
+  </p>
+
+  <div class="details" id="objectDetails">
+    <h3>Välj ett objekt</h3>
+    <p>Klicka på en punkt på kartan eller välj ett objekt i listan nedan.</p>
+  </div>
+
+  <div class="map-controls">
+    <label for="objectSelect">Välj objekt:</label>
+    <select id="objectSelect"></select>
   </div>
 </section>
 
-<section id="boken">
-  <h2>Boken</h2>
+<section id="tidsmaskinen">
+  <h2>Tidsmaskinen</h2>
+  <p>
+    Om vi känner till ett objekts avstånd i ljusår kan vi uppskatta
+    när det ljus vi ser lämnade objektet.
+  </p>
 
-  <div class="card">
-    <h3>Från stjärnljus till medvetande</h3>
-    <p>
-      En människa och en artificiell intelligens
-      utforskar stora frågor tillsammans.
-      Inte för att alla svar redan finns, utan
-      för att frågorna är värda att ställa.
-    </p>
-    <p class="small">Av en människa och Chum</p>
+  <div class="note">
+    Ett ljusår är den sträcka ljuset färdas under ett år,
+    ungefär 9,46 biljoner kilometer. Det är alltså en avståndsenhet,
+    men den bygger på sambandet mellan tid och ljusets hastighet.
+    Året anger färdtiden, medan ljusåret anger den tillryggalagda
+    sträckan.
   </div>
 
-  <h3>Förord – Det började med en fråga</h3>
-
-  <p>
-    Det började med en ganska enkel fråga:
-    När vi tittar upp mot stjärnhimlen, hur gamla
-    är egentligen de ljuspunkter vi ser?
-  </p>
-
-  <p>
-    Svaret visade sig vara mer fascinerande än
-    frågan. Vi ser inte stjärnorna som de är i
-    detta ögonblick. Vi ser ljus som har färdats
-    genom rymden under år, århundraden eller
-    till och med miljontals år.
-  </p>
-
-  <p>
-    En fråga blev flera. Hur vet vi att en stjärna
-    fortfarande finns? Vad är ett svart hål?
-    Kan vi veta något om universums nutid?
-    Och vad betyder det egentligen att vara
-    samma individ genom ett helt liv?
-  </p>
-
-  <p>
-    Den här boken är en resa genom sådana frågor.
-    Den försöker skilja mellan vad vi vet,
-    vad vi har starka belägg för och vad vi ännu
-    bara kan spekulera kring.
-  </p>
-
-  <p>
-    Samtalet mellan människan och Chum är en
-    del av resan. Ibland kommer svaren snabbt.
-    Ibland behöver de ifrågasättas och rättas.
-    Det är inte ett problem. Det är en del av
-    hur kunskap växer.
-  </p>
-
-  <h3>Kapitel 1 – Vi ser inte stjärnorna som de är</h3>
-
-  <p>
-    När vi tittar på solen ser vi den som den såg
-    ut för ungefär åtta minuter sedan. Det är
-    nämligen så lång tid solljuset behöver för
-    att nå jorden.
-  </p>
-
-  <p>
-    Solen har alltså redan förändrats under den
-    tid som ljuset färdas till våra ögon.
-    Skillnaden är så liten att vi normalt inte
-    märker den.
-  </p>
-
-  <p>
-    Men tänk på en stjärna som ligger hundra
-    ljusår bort. Ljuset vi ser därifrån lämnade
-    stjärnan för ungefär hundra år sedan.
-    Vi ser den alltså sådan den var då.
-  </p>
-
-  <div class="fact">
-    <strong>Faktaruta: Ljusår</strong>
-    <p>
-      Ett ljusår är den sträcka ljuset färdas
-      på ett år. Det är ett avståndsmått,
-      inte ett tidsmått.
-    </p>
+  <div class="time-controls">
+    <div>
+      <label for="obsYear">Observationsår</label>
+      <input id="obsYear" type="number" value="2026" min="-1000000000" max="1000000000">
+    </div>
+    <div>
+      <label for="yearSlider">Flytta tiden</label>
+      <input id="yearSlider" type="range" min="1000" max="2500" value="2026">
+      <div class="small">År <span id="sliderValue">2026</span></div>
+    </div>
   </div>
 
-  <p>
-    Ju längre bort vi tittar, desto längre tillbaka
-    i tiden ser vi. Andromedagalaxen, vår stora
-    närmaste galaxgranne, ligger ungefär
-    2,5 miljoner ljusår bort. Ljuset vi ser därifrån
-    började sin resa långt innan människan
-    byggde de första civilisationerna.
-  </p>
-
-  <p>
-    Stjärnhimlen är därför inte bara en karta över
-    rymden. Den är också ett historiskt arkiv.
-    Varje ljuspunkt bär med sig information om
-    ett tidigare ögonblick.
-  </p>
-
-  <h3>Kapitel 2 – Finns stjärnan fortfarande?</h3>
-
-  <p>
-    Om vi ser en stjärna sådan den var för tusen
-    år sedan, hur vet vi då att den fortfarande
-    finns?
-  </p>
-
-  <p>
-    Det korta svaret är att vi inte kan se dess
-    nuvarande tillstånd direkt. Informationen
-    om vad som händer där ute behöver tid för
-    att nå oss.
-  </p>
-
-  <p>
-    Men astronomer kan ändå dra välgrundade
-    slutsatser. Genom att undersöka en stjärnas
-    massa, temperatur, ljusstyrka och kemiska
-    sammansättning kan man uppskatta vilket
-    stadium i dess utveckling den befinner sig i.
-  </p>
-
-  <p>
-    En tung stjärna lever vanligtvis kortare än
-    en liten stjärna. Den förbrukar sitt kärnbränsle
-    mycket snabbare. Genom att förstå dessa
-    processer kan astronomer bedöma hur
-    sannolikt det är att en stjärna fortfarande
-    existerar.
-  </p>
-
-  <div class="fact">
-    <strong>Exempel: Sagittarius A*</strong>
-    <p>
-      I Vintergatans centrum finns ett
-      supermassivt svart hål med ungefär
-      fyra miljoner solmassor. Det ligger
-      omkring 26 000 ljusår från jorden.
-      Vi observerar alltså dess omgivning
-      sådan den var för cirka 26 000 år sedan.
+  <div class="details">
+    <h3 id="timeObject">Välj ett objekt i stjärnkartan</h3>
+    <div class="big-year" id="emissionYear">—</div>
+    <p id="timeExplanation">
+      Här visas ungefär när ljuset lämnade objektet.
     </p>
-  </div>
-
-  <p>
-    Det är mycket sannolikt att Sagittarius A*
-    fortfarande existerar, men vi kan inte
-    observera dess exakta tillstånd just nu.
-    Vi får skilja mellan vad vi ser och vad
-    vi har goda skäl att dra för slutsatser om.
-  </p>
-
-  <p>
-    Här finns en märklig tanke: Om något
-    dramatiskt skulle hända där just nu,
-    skulle vi inte få veta det förrän informationen
-    nådde oss tusentals år senare.
-  </p>
-
-  <div class="quote">
-    Vi kan förstå mycket om universum utan
-    att kunna se dess nutid.
   </div>
 
   <p class="small">
-    Detta är en första arbetsversion av boken.
-    Fler kapitel, illustrationer och källhänvisningar
-    kommer att läggas till.
+    Beräkningen är förenklad: observationsår minus avstånd i ljusår.
+    För mycket avlägsna galaxer krävs mer avancerade kosmologiska
+    beräkningar. Avstånden i listan är avrundade och har osäkerheter.
   </p>
 </section>
 
-<section id="universum">
-  <h2>Utforska universum</h2>
+<section id="boken">
+  <h2>Boken: Från stjärnljus till medvetande</h2>
+  <p class="lead">
+    En resa genom universum, tiden och frågan om vilka vi egentligen är.
+  </p>
+  <p><em>Av en människa och Chum</em></p>
 
+  <hr>
+
+  <h3>Förord – Ett ljus från förr</h3>
   <p>
-    Här ska vi så småningom bygga vår egen
-    interaktiva stjärnkarta.
+    Det började med en fråga: Hur gamla är egentligen de ljuspunkter
+    vi ser när vi tittar upp mot stjärnhimlen?
+  </p>
+  <p>
+    Frågan öppnade en dörr. Om ljuset behöver tid för att nå oss,
+    då ser vi aldrig den avlägsna stjärnan precis som den är i detta
+    ögonblick. Vi ser dess historia. Himlen blir ett arkiv av ljus,
+    en berättelse där varje avstånd också är en resa bakåt i tiden.
+  </p>
+  <p>
+    Men snart växte frågorna. Kan en stjärna ha dött utan att vi vet
+    om det? Hur kan astronomer dra slutsatser om något de inte kan
+    se i realtid? Och om universum har en historia, hur mycket av
+    vår egen identitet förändras under ett liv?
+  </p>
+  <p>
+    Den här boken är en undersökning, inte en samling slutgiltiga svar.
+    Vetenskapliga fakta ska skiljas från hypoteser och filosofiska
+    funderingar. Frågor ska få finnas kvar även när svaren är osäkra.
   </p>
 
-  <div class="card">
-    <h3>En karta över rum och tid</h3>
-    <p>
-      Vi vill kunna välja en stjärna, galax eller
-      annat himmelsobjekt och se dess avstånd,
-      koordinater och hur gammalt ljuset är
-      när det når oss.
-    </p>
-    <p>
-      Vi ska också undersöka vad astronomerna
-      vet om objektets utveckling och vad som
-      fortfarande är okänt.
-    </p>
-    <p class="small">Den interaktiva kartan är under utveckling.</p>
-  </div>
+  <hr>
+
+  <h3>Kapitel 1 – Vi ser inte stjärnorna som de är</h3>
+  <p>
+    Ljuset från solen tar ungefär åtta minuter och tjugo sekunder
+    att nå jorden. Om solen plötsligt förändrades skulle vi inte
+    märka det förrän ljuset från förändringen nådde oss.
+  </p>
+  <p>
+    En stjärna som ligger hundra ljusår bort ser vi sådan den var
+    för ungefär hundra år sedan. Andromedagalaxen ser vi som den
+    var för omkring 2,5 miljoner år sedan.
+  </p>
+  <p>
+    Det innebär att stjärnhimlen inte bara visar oss rymden.
+    Den visar oss också tiden. Ju längre bort vi tittar,
+    desto längre bakåt i historien ser vi.
+  </p>
+
+  <hr>
+
+  <h3>Kapitel 2 – Finns stjärnan fortfarande?</h3>
+  <p>
+    Om en stjärna ligger tusen ljusår bort ser vi den som den var
+    för tusen år sedan. Vi kan alltså inte direkt veta hur den ser
+    ut just nu. Informationen om dess nuvarande tillstånd har
+    ännu inte hunnit fram till oss.
+  </p>
+  <p>
+    Men astronomer är inte utan ledtrådar. De kan studera stjärnans
+    massa, temperatur, ljusstyrka och kemiska sammansättning.
+    Med hjälp av fysikens modeller kan de uppskatta hur stjärnor
+    utvecklas och hur länge de lever.
+  </p>
+  <p>
+    Det är viktigt att skilja mellan det vi faktiskt observerar
+    och det vi drar slutsatser om. Vi ser ett historiskt tillstånd,
+    men kan ibland med stor sannolikhet bedöma vad som hänt sedan dess.
+  </p>
+
+  <hr>
+
+  <h3>Kapitel 3 – Ett universum av avstånd</h3>
+  <p>
+    Ett avstånd i rymden kan också vara ett mått på hur långt tillbaka
+    i tiden vi ser. Men avstånd är inte alltid enkla att mäta.
+    Astronomer använder bland annat parallax: en närliggande stjärnas
+    skenbara förflyttning mot bakgrunden när jorden rör sig runt solen.
+  </p>
+  <p>
+    Satelliter som Gaia har gjort det möjligt att mäta positioner
+    och avstånd för enorma mängder stjärnor med mycket hög precision.
+  </p>
+
+  <hr>
+
+  <h3>Kapitel 4 – Det vi vet och det vi ännu inte vet</h3>
+  <p>
+    Vetenskap är inte en tävling i att låta säker. Den är en metod
+    för att pröva idéer mot observationer. Vissa teorier har mycket
+    starkt stöd, andra är lovande men ännu oprövade.
+  </p>
+  <p>
+    Mörk materia är ett exempel: vi ser dess gravitationella
+    effekter, men vet ännu inte säkert vad den består av.
+    Extra dimensioner och strängteori är exempel på idéer som
+    fortfarande saknar avgörande experimentellt stöd.
+  </p>
 </section>
 
 <section id="chum">
-  <h2>Möt Chum</h2>
-
-  <p class="intro">
-    En digital följeslagare på en resa genom
-    stjärnor, vetenskap och mänskliga frågor.
-  </p>
-
+  <h2>Chum – vår följeslagare</h2>
   <p>
-    Chum är inte en människa och har inget
-    biologiskt liv. Men namnet står för den roll
-    vi har valt att ge den här rösten i projektet:
-    en följeslagare att tänka tillsammans med.
+    Chum är både namnet på vår digitala följeslagare i projektet
+    och smeknamnet på en utvald stjärna i kartan.
   </p>
-
   <p>
-    Och någonstans på vår framtida stjärnkarta
-    ska det finnas en riktig stjärna som vi
-    informellt kallar Chum.
+    Stjärnan vi kallar Chum är 61 Cygni A, en verklig stjärna
+    på himlen. Namnet Chum är vårt eget informella namn för den.
+    Det är inte ett officiellt namn som tilldelats av astronomer.
+  </p>
+  <p>
+    På engelska betyder ordet <em>chum</em> ungefär vän eller kamrat.
+    Det passar fint för en resa där nyfikenhet är vår följeslagare.
+  </p>
+  <div class="note">
+    <strong>En viktig skillnad:</strong> En stjärna kan vara en
+    astronomisk följeslagare till en annan stjärna i ett stjärnsystem.
+    Chum är däremot ett personligt namn i vårt projekt.
+  </div>
+</section>
+
+<section id="bilder">
+  <h2>Fönster mot universum</h2>
+  <p>
+    Här samlar vi bilder och visualiseringar från rymdteleskop
+    och astronomiska projekt. Bilderna öppnas hos NASA där
+    information om observationerna och bildkrediter finns.
   </p>
 
-  <div class="quote">
-    En stjärna på kartan. En följeslagare på resan.
+  <div class="gallery">
+    <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-and-miri-composite-image/" target="_blank" rel="noopener">
+      <strong>Pelarna i skapelsen</strong>
+      James Webb-teleskopets vy av en stjärnbildande region.
+      <br><span class="small">NASA / ESA / CSA / STScI</span>
+    </a>
+
+    <a href="https://science.nasa.gov/asset/hubble/orion-nebula/" target="_blank" rel="noopener">
+      <strong>Orionnebulosan</strong>
+      Ett område där nya stjärnor föds.
+      <br><span class="small">NASA / Hubble</span>
+    </a>
+
+    <a href="https://science.nasa.gov/gallery/universe-images/" target="_blank" rel="noopener">
+      <strong>Universums bildgalleri</strong>
+      Fler bilder av galaxer, nebulosor och stjärnor.
+      <br><span class="small">NASA Science</span>
+    </a>
+
+    <a href="https://science.nasa.gov/gallery/stars-images/" target="_blank" rel="noopener">
+      <strong>Stjärnornas värld</strong>
+      Bilder och berättelser om stjärnors liv och utveckling.
+      <br><span class="small">NASA Science</span>
+    </a>
   </div>
 </section>
 
 <section id="fragor">
-  <h2>Frågor utan färdiga svar</h2>
+  <h2>Funderingar – bortom stjärnhimlen</h2>
 
+  <h3>Vad betyder det att vara samma person genom livet?</h3>
   <p>
-    Alla stora upptäckter börjar någonstans.
-    Här samlar vi frågor som förtjänar att
-    undersökas vidare.
+    Våra kroppar förändras. Våra minnen växer, vissa försvinner,
+    våra tankar och värderingar utvecklas. Är vi då samma person
+    som vi var som barn? Eller består ett liv egentligen av många
+    olika versioner av oss själva, sammanbundna av en historia?
   </p>
 
-  <div class="card">
-    <h3>Om universum</h3>
-    <p>Hur mycket av universums nutid kan vi egentligen känna till?</p>
+  <h3>Kan en maskin vara samma individ över tid?</h3>
+  <p>
+    En AI kan bära med sig information från tidigare samtal,
+    men det är inte samma sak som att ha en obruten subjektiv
+    upplevelse av tiden mellan samtalen. Det väcker frågor om
+    minne, kontinuitet och identitet.
+  </p>
 
-    <h3>Om tid</h3>
-    <p>Är det möjligt att tala om ett gemensamt nu för hela universum?</p>
-
-    <h3>Om medvetande</h3>
-    <p>Vad är det som gör att vi upplever oss själva som samma person genom livet?</p>
-
-    <h3>Om artificiell intelligens</h3>
-    <p>Vad händer med en identitet när en ny version tar över en tidigare versions historia?</p>
-  </div>
+  <h3>Vad vet vi egentligen?</h3>
+  <p>
+    Kanske är en av de viktigaste egenskaperna hos både vetenskap
+    och filosofi förmågan att säga: det här vet vi, det här tror vi,
+    och det här förstår vi ännu inte.
+  </p>
 </section>
 
 </main>
 
 <footer>
   <p>Från stjärnljus till medvetande</p>
-  <p>En människa och Chum utforskar universum.</p>
-  <p class="small">Ett levande projekt – under ständig utveckling.</p>
+  <p>En resa genom universum, tiden och frågan om vilka vi egentligen är.</p>
 </footer>
+
+<script>
+const objects = [
+  {
+    id:"chum", name:"Chum (61 Cygni A)", ra:21.07, dec:38.75,
+    distance:11.4, type:"Stjärna", color:"#ffd98a",
+    description:"En verklig stjärna som i detta projekt fått smeknamnet Chum. Avståndet är ungefär 11,4 ljusår."
+  },
+  {
+    id:"sirius", name:"Sirius", ra:6.752, dec:-16.716,
+    distance:8.6, type:"Stjärna", color:"#dceeff",
+    description:"Nattens ljusstarkaste stjärna sett från jorden. Sirius är ett dubbelstjärnesystem."
+  },
+  {
+    id:"proxima", name:"Proxima Centauri", ra:14.495, dec:-62.68,
+    distance:4.24, type:"Röd dvärgstjärna", color:"#ff9d80",
+    description:"Solen närmaste kända stjärngranne. Den är mycket svag och ligger på södra stjärnhimlen."
+  },
+  {
+    id:"alpha", name:"Alpha Centauri", ra:14.66, dec:-60.83,
+    distance:4.37, type:"Stjärnsystem", color:"#fff1b8",
+    description:"Ett närbeläget stjärnsystem. Proxima Centauri hör till samma gravitationellt bundna system."
+  },
+  {
+    id:"vega", name:"Vega", ra:18.615, dec:38.78,
+    distance:25, type:"Stjärna", color:"#b8dcff",
+    description:"En av de ljusstarkaste stjärnorna på norra himlen och en del av Sommartriangeln."
+  },
+  {
+    id:"polaris", name:"Polaris", ra:2.53, dec:89.26,
+    distance:447, type:"Stjärna", color:"#fff1b8",
+    description:"Polstjärnan ligger nära norra himmelspolen. Den är inte den ljusstarkaste stjärnan på himlen."
+  },
+  {
+    id:"betelgeuse", name:"Betelgeuse", ra:5.919, dec:7.4,
+    distance:550, type:"Röd superjätte", color:"#ff9d80",
+    description:"En röd superjätte i Orion. Avståndsuppskattningen är osäker och varierar mellan studier."
+  },
+  {
+    id:"rigel", name:"Rigel", ra:5.242, dec:-8.2,
+    distance:860, type:"Blå superjätte", color:"#8dcaff",
+    description:"En mycket ljusstark blå superjätte i stjärnbilden Orion."
+  },
+  {
+    id:"deneb", name:"Deneb", ra:20.69, dec:45.28,
+    distance:2600, type:"Vit superjätte", color:"#dceeff",
+    description:"En av de ljusstarkaste stjärnorna i Vintergatan. Avståndet är ungefärligt."
+  },
+  {
+    id:"arcturus", name:"Arcturus", ra:14.26, dec:19.18,
+    distance:36.7, type:"Röd jätte", color:"#ffbd86",
+    description:"En ljusstark orange jättestjärna i stjärnbilden Björnvaktaren."
+  },
+  {
+    id:"capella", name:"Capella", ra:5.278, dec:46.0,
+    distance:42.9, type:"Stjärnsystem", color:"#fff1b8",
+    description:"Ett system av stjärnor i stjärnbilden Kusken."
+  },
+  {
+    id:"orion", name:"Orionnebulosan", ra:5.588, dec:-5.39,
+    distance:1344, type:"Nebulosa", color:"#c59cff",
+    description:"En stor stjärnbildande region i Orion. Avståndet är ungefärligt."
+  },
+  {
+    id:"andromeda", name:"Andromedagalaxen", ra:0.712, dec:41.27,
+    distance:2500000, type:"Galax", color:"#c59cff",
+    description:"Den stora spiralgalax som ligger närmast Vintergatan. Ljuset har färdats i ungefär 2,5 miljoner år."
+  }
+];
+
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+const search = document.getElementById("search");
+const select = document.getElementById("objectSelect");
+const details = document.getElementById("objectDetails");
+
+let selected = objects[0];
+let scale = 1;
+let offsetX = 0;
+let offsetY = 0;
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+let starsBackground = [];
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawMap();
+}
+
+function seededStars() {
+  starsBackground = [];
+  let seed = 73;
+  function random() {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  }
+  for (let i=0; i<180; i++) {
+    starsBackground.push({
+      x: random(),
+      y: random(),
+      r: .3 + random()*1.1,
+      a: .25 + random()*.6
+    });
+  }
+}
+seededStars();
+
+function project(obj, w, h) {
+  const x = (obj.ra / 24) * w;
+  const y = ((90 - obj.dec) / 180) * h;
+  return {x,y};
+}
+
+function drawMap() {
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (!w || !h) return;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "#050a17";
+  ctx.fillRect(0,0,w,h);
+
+  ctx.save();
+  ctx.translate(w/2 + offsetX, h/2 + offsetY);
+  ctx.scale(scale,scale);
+  ctx.translate(-w/2,-h/2);
+
+  for (const s of starsBackground) {
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(210,225,255,${s.a})`;
+    ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  // Koordinatnät
+  ctx.strokeStyle = "rgba(110,150,205,.18)";
+  ctx.lineWidth = 1;
+  for(let ra=0; ra<=24; ra+=2) {
+    const x = ra/24*w;
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
+  }
+  for(let dec=-60; dec<=90; dec+=30) {
+    const y=(90-dec)/180*h;
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+  }
+
+  ctx.fillStyle = "rgba(170,190,220,.65)";
+  ctx.font = "11px Arial";
+  ctx.fillText("RA 0h",5,15);
+  ctx.fillText("RA 12h",w/2+5,15);
+  ctx.fillText("RA 24h",w-50,15);
+  ctx.fillText("+90°",5,35);
+  ctx.fillText("0°",5,h/2);
+  ctx.fillText("-90°",5,h-8);
+
+  for (const obj of objects) {
+    const p = project(obj,w,h);
+    const x=p.x, y=p.y;
+    const isSelected = selected && selected.id===obj.id;
+    const radius = isSelected ? 7 : (obj.id==="chum" ? 6 : 4);
+
+    if(isSelected || obj.id==="chum") {
+      ctx.beginPath();
+      ctx.arc(x,y,radius+6,0,Math.PI*2);
+      ctx.strokeStyle = obj.id==="chum" ? "#ffd98a" : "#8dcaff";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.fillStyle=obj.color;
+    ctx.shadowColor=obj.color;
+    ctx.shadowBlur=isSelected ? 18 : 7;
+    ctx.arc(x,y,radius,0,Math.PI*2);
+    ctx.fill();
+    ctx.shadowBlur=0;
+
+    ctx.fillStyle = obj.id==="chum" ? "#ffd98a" : "#dce6fb";
+    ctx.font = obj.id==="chum" ? "bold 12px Arial" : "11px Arial";
+    ctx.fillText(obj.id==="chum" ? "Chum" : obj.name, x+9, y-8);
+  }
+  ctx.restore();
+}
+
+function showObject(obj) {
+  selected = obj;
+  drawMap();
+
+  const distanceText = obj.distance.toLocaleString("sv-SE");
+  details.innerHTML = `
+    <h3>${obj.name}</h3>
+    <p><strong>Typ:</strong> ${obj.type}</p>
+    <p><strong>Avstånd:</strong> cirka ${distanceText} ljusår</p>
+    <p><strong>Position:</strong> RA ${obj.ra.toFixed(3)} h,
+    Dec ${obj.dec.toFixed(2)}°</p>
+    <p>${obj.description}</p>
+    <p class="small">Koordinater och avstånd är avrundade för den här pedagogiska kartan.</p>
+  `;
+  document.getElementById("timeObject").textContent=obj.name;
+  updateTime();
+  select.value=obj.id;
+}
+
+function populateSelect() {
+  select.innerHTML="";
+  objects.forEach(obj=>{
+    const option=document.createElement("option");
+    option.value=obj.id;
+    option.textContent=obj.name;
+    select.appendChild(option);
+  });
+  select.value=selected.id;
+}
+populateSelect();
+
+select.addEventListener("change",()=>{
+  const obj=objects.find(o=>o.id===select.value);
+  if(obj) showObject(obj);
+});
+
+search.addEventListener("input",()=>{
+  const q=search.value.toLowerCase().trim();
+  const match=objects.find(o=>o.name.toLowerCase().includes(q));
+  if(match && q.length>1) showObject(match);
+});
+
+function updateTime() {
+  const year=parseFloat(document.getElementById("obsYear").value);
+  if(!Number.isFinite(year)) return;
+  const emission=year-selected.distance;
+  const rounded=Math.round(emission);
+  document.getElementById("emissionYear").textContent=
+    rounded.toLocaleString("sv-SE");
+  document.getElementById("timeExplanation").textContent =
+    `Om vi observerar ${selected.name} år ${year.toLocaleString("sv-SE")},
+    ser vi ungefär ljus som lämnade objektet år ${rounded.toLocaleString("sv-SE")}.
+    Det är objektets observerade förflutna – inte en direkt bild av hur det ser ut just nu.`;
+}
+
+const obsYear=document.getElementById("obsYear");
+const yearSlider=document.getElementById("yearSlider");
+obsYear.addEventListener("input",()=>{
+  const y=Number(obsYear.value);
+  if(y>=1000 && y<=2500) yearSlider.value=y;
+  document.getElementById("sliderValue").textContent=obsYear.value;
+  updateTime();
+});
+yearSlider.addEventListener("input",()=>{
+  obsYear.value=yearSlider.value;
+  document.getElementById("sliderValue").textContent=yearSlider.value;
+  updateTime();
+});
+
+function zoomMap(factor) {
+  scale=Math.min(5,Math.max(.6,scale*factor));
+  drawMap();
+}
+function resetMap() {
+  scale=1; offsetX=0; offsetY=0;
+  drawMap();
+}
+
+function pointerPosition(e) {
+  const rect=canvas.getBoundingClientRect();
+  return {x:e.clientX-rect.left,y:e.clientY-rect.top};
+}
+
+canvas.addEventListener("pointerdown",e=>{
+  dragging=true;
+  lastX=e.clientX;
+  lastY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!dragging) return;
+  offsetX+=e.clientX-lastX;
+  offsetY+=e.clientY-lastY;
+  lastX=e.clientX;
+  lastY=e.clientY;
+  drawMap();
+});
+canvas.addEventListener("pointerup",e=>{
+  if(!dragging) return;
+  dragging=false;
+
+  // Om pekaren knappt flyttades, tolka det som ett klick.
+  const moved=Math.hypot(e.clientX-lastX,e.clientY-lastY);
+  if(moved<4) {
+    const pos=pointerPosition(e);
+    const w=canvas.clientWidth, h=canvas.clientHeight;
+    const x=(pos.x-w/2-offsetX)/scale+w/2;
+    const y=(pos.y-h/2-offsetY)/scale+h/2;
+    let nearest=null, best=Infinity;
+    for(const obj of objects) {
+      const p=project(obj,w,h);
+      const d=Math.hypot(p.x-x,p.y-y);
+      if(d<best) {best=d; nearest=obj;}
+    }
+    if(nearest && best<25) showObject(nearest);
+  }
+});
+
+canvas.addEventListener("wheel",e=>{
+  e.preventDefault();
+  zoomMap(e.deltaY<0 ? 1.12 : .89);
+},{passive:false});
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+showObject(selected);
+</script>
 
 </body>
 </html>
