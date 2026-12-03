@@ -798,172 +798,306 @@ document
 
   /* PEDAGOGISK ASTRONOMISK ORDLISTA */
 
+/* =====================================================
+   PEDAGOGISK ORDLISTA – FRÅN STJÄRNLJUS TILL MEDVETANDE
+   ===================================================== */
+
 const glossary = [
 {
- term:"RA – Rektascension",
- short:"Var på himlen hittar vi objektet?",
- explain:
- "RA är en förkortning av Right Ascension. På svenska heter det rektascension. Det är ett sätt att ange position på himlen, ungefär som longitud anger position på jordklotet.",
- analogy:
- "Tänk dig jordens längdgrader, men överförda till stjärnhimlen.",
- example:
- "RA anges ofta i timmar, minuter och sekunder, men i vår stjärnkarta använder vi grader. Hela varvet runt himlen motsvarar 360 grader eller 24 timmar.",
- unit:"Grader eller timmar",
+ term:"Avstånd",
+ category:"avstand",
+ meaning:"Hur långt det är mellan två platser eller objekt.",
+ why:"Avståndet till en stjärna hjälper oss att förstå hur gammalt det ljus är som når oss.",
+ example:"Solen ligger ungefär 150 miljoner kilometer från jorden.",
+ unit:"Meter, kilometer eller ljusår.",
+ status:"Kan vara observerat eller beräknat beroende på mätmetod."
 },
-
 {
- term:"Deklination – Dec",
- short:"Hur högt eller lågt ligger objektet på himlen?",
- explain:
- "Deklination anger hur långt norrut eller söderut ett objekt ligger i förhållande till himmelsekvatorn.",
- analogy:
- "Ungefär som latitud på jorden. Ekvatorn är nollpunkten. Nordpolen är +90 grader och sydpolen -90 grader.",
- example:
- "En stjärna med deklination +40 grader ligger norr om himmelsekvatorn.",
- unit:"Grader från -90 till +90",
+ term:"Bågsekund",
+ category:"position",
+ meaning:"En mycket liten vinkel. En grad delas i 60 bågminuter, och en bågminut delas i 60 bågsekunder.",
+ why:"Astronomer behöver mycket små vinklar för att mäta stjärnors positioner och parallax.",
+ example:"En bågsekund är 1/3600 av en grad.",
+ unit:"″ (dubbelt primtecken)."
 },
-
 {
- term:"Parallax",
- short:"Hur kan vi mäta avstånd till stjärnor?",
- explain:
- "Parallax är en skenbar förskjutning av en stjärnas position när vi observerar den från olika platser. Jorden befinner sig på olika ställen i sin bana runt solen under året.",
- analogy:
- "Håll upp ett finger framför ansiktet. Blunda med ena ögat och sedan det andra. Fingret verkar flytta sig mot bakgrunden. Det är samma grundprincip.",
- example:
- "Genom att mäta stjärnans mycket lilla skenbara förflyttning kan astronomer beräkna dess avstånd.",
- unit:"Bågsekunder eller millibågsekunder (mas)",
+ term:"Bågminut",
+ category:"position",
+ meaning:"En vinkel som är en sextiondels grad.",
+ why:"Används bland annat för att ange hur stort ett objekt ser ut på himlen.",
+ example:"Månen är ungefär 30 bågminuter bred sedd från jorden.",
+ unit:"′ (primtecken)."
 },
-
 {
- term:"Ljusår",
- short:"Hur långt är ett ljusår?",
- explain:
- "Ett ljusår är den sträcka ljuset färdas under ett år. Ljuset rör sig med ungefär 300 000 kilometer per sekund.",
- analogy:
- "Om ljuset kunde färdas runt jorden skulle det hinna runt den ungefär 7,5 gånger på en sekund.",
- example:
- "Ett ljusår motsvarar ungefär 9,46 biljoner kilometer. En stjärna 10 ljusår bort visar vi därför ungefär som den var för 10 år sedan.",
- unit:"Avstånd",
+ term:"BP – Blue Photometer",
+ category:"ljus",
+ meaning:"Gaias blåare ljusmätning. Instrumentet registrerar ljus inom ett våglängdsområde som är känsligare för blått ljus.",
+ why:"Tillsammans med RP hjälper BP oss att uppskatta stjärnors färgegenskaper.",
+ example:"BP-värdet jämförs med RP-värdet för att få färgindexet BP − RP.",
+ unit:"Magnitud."
 },
-
 {
- term:"Ljusets restid",
- short:"Hur länge har ljuset varit på väg?",
- explain:
- "Det är tiden som ljuset behöver för att färdas från ett objekt till oss.",
- analogy:
- "Ungefär som ett brev som skickas från en avlägsen plats. När brevet kommer fram berättar det om hur det var när det skickades.",
- example:
- "Ljuset från solen tar ungefär 8 minuter och 20 sekunder att nå jorden.",
- unit:"Sekunder, år eller miljoner år",
+ term:"Deklination (Dec)",
+ category:"position",
+ meaning:"Ett mått på hur långt norrut eller söderut ett objekt ligger på himlen i förhållande till himmelsekvatorn.",
+ why:"Tillsammans med RA anger deklinationen ett objekts position.",
+ example:"+40° betyder 40 grader norr om himmelsekvatorn. −40° betyder 40 grader söder om den.",
+ unit:"Grader, från −90° till +90°."
 },
-
-{
- term:"Parallaxfel",
- short:"Hur säkert är avståndet vi räknat fram?",
- explain:
- "Alla mätningar har en viss osäkerhet. Parallaxfelet anger hur osäker själva parallaxmätningen är.",
- analogy:
- "Tänk dig att mäta ett bord med en linjal. Om du bara kan läsa av hela centimeter blir resultatet mindre exakt än om du kan läsa millimeter.",
- example:
- "Om parallaxen är liten i förhållande till mätfelet blir avståndsberäkningen osäker.",
- unit:"Samma enhet som parallaxen",
-},
-
-{
- term:"Rödförskjutning",
- short:"Hur kan ljus berätta om universums expansion?",
- explain:
- "När ljus från mycket avlägsna galaxer färdas genom ett expanderande universum sträcks dess våglängd ut. Ljuset förskjuts mot rödare våglängder.",
- analogy:
- "Föreställ dig en våg på ett gummiband. När bandet sträcks ut blir avståndet mellan vågtopparna större.",
- example:
- "Astronomer använder rödförskjutning för att undersöka avlägsna galaxer och universums historia.",
- unit:"Betecknas ofta med z",
-},
-
-{
- term:"Gaia",
- short:"Vad är det för något?",
- explain:
- "Gaia är en rymdmission från Europeiska rymdorganisationen ESA. Satelliten har kartlagt positioner, rörelser, ljusstyrkor och andra egenskaper hos enorma mängder stjärnor.",
- analogy:
- "Tänk dig en mycket noggrann folkräkning av stjärnorna i vår del av universum.",
- example:
- "Gaia-data kan hjälpa oss att bestämma avstånd till stjärnor genom parallax.",
- unit:"Rymdmission och astronomisk katalog",
-},
-
-{
- term:"ICRS och J2000",
- short:"Vad betyder koordinatsystemets referens?",
- explain:
- "För att astronomer ska kunna jämföra positioner måste de använda gemensamma referenssystem. ICRS är ett internationellt himmelskt referenssystem. J2000 används ofta som referensepok för koordinater omkring år 2000.",
- analogy:
- "Ungefär som att alla använder samma karta och samma utgångspunkt när de beskriver en plats.",
- example:
- "Om två kataloger använder olika referenser kan positionerna behöva räknas om innan de jämförs.",
- unit:"Referenssystem och epok",
-},
-
-{
- term:"Magnitud",
- short:"Hur ljusstark verkar en stjärna?",
- explain:
- "Magnitud är ett mått på hur ljusstarkt ett objekt verkar från vår observationsplats. Skalan är omvänd: lägre tal betyder ljusare objekt.",
- analogy:
- "Tänk på en skala där en stark strålkastare får ett lägre magnitudtal än ett svagt ljus.",
- example:
- "Sirius har en negativ skenbar magnitud och är därför mycket ljusstark på natthimlen.",
- unit:"Magnitud",
-},
-
 {
  term:"Egenrörelse",
- short:"Rör sig stjärnorna?",
- explain:
- "Ja. Stjärnor rör sig genom galaxen. Egenrörelse beskriver hur deras position på himlen förändras över tid, sett från vår synvinkel.",
- analogy:
- "Tänk dig människor som går genom ett stort rum. På långt håll kan deras rörelser se mycket små ut.",
- example:
- "Genom att jämföra noggranna stjärnkartor från olika år kan astronomer upptäcka stjärnornas rörelser.",
- unit:"Vinkel per år",
+ category:"position",
+ meaning:"En stjärnas skenbara förflyttning över himlen över tid, sett från vårt perspektiv.",
+ why:"Stjärnor står inte stilla. De rör sig genom Vintergatan.",
+ example:"Genom att jämföra stjärnans position vid olika tidpunkter kan vi mäta dess egenrörelse.",
+ unit:"Vanligen millibågsekunder per år."
 },
-
 {
- term:"Rödförskjutning och kosmologiskt avstånd",
- short:"Varför är avstånd till galaxer komplicerade?",
- explain:
- "Eftersom universum expanderar medan ljuset färdas kan en galax vara mycket längre bort i dag än den var när ljuset lämnade den. Därför måste astronomer skilja mellan ljusets restid och galaxens nuvarande avstånd.",
- analogy:
- "Tänk dig att en båt färdas över en sjö medan själva sjön långsamt växer. Sträckan båten färdats och avståndet mellan start och mål i dag är inte samma sak.",
- example:
- "För avlägsna galaxer behöver vi bland annat rödförskjutning och en kosmologisk modell för att uppskatta ljusets restid.",
- unit:"Ljusår, miljarder år och rödförskjutning",
+ term:"Färgindex (BP − RP)",
+ category:"ljus",
+ meaning:"Skillnaden mellan Gaias mätning i det blåare BP-bandet och det rödare RP-bandet.",
+ why:"Det hjälper astronomer att undersöka stjärnors färg och uppskatta deras temperatur, med hänsyn till bland annat stoft och mätosäkerhet.",
+ example:"Ett högre BP − RP-värde betyder i allmänhet en rödare och svalare stjärna än ett lägre värde.",
+ unit:"Magnitudskillnad.",
+ status:"Beräknat från två observerade ljusmätningar."
+},
+{
+ term:"Fotometri",
+ category:"ljus",
+ meaning:"Mätning av hur mycket ljus ett objekt skickar ut eller hur starkt det verkar för oss.",
+ why:"Fotometri hjälper oss att jämföra stjärnors ljusstyrka och färgegenskaper.",
+ example:"Gaia mäter stjärnljus i flera olika band, bland annat G, BP och RP.",
+ unit:"Beror på mätmetod."
+},
+{
+ term:"Gaia",
+ category:"data",
+ meaning:"En rymdmission från Europeiska rymdorganisationen ESA. Gaia har kartlagt positioner, rörelser och ljusegenskaper hos ett mycket stort antal stjärnor.",
+ why:"Mätningarna hjälper oss att bygga en tredimensionell bild av vår galax.",
+ example:"Gaia använder parallax för att hjälpa astronomer att bestämma stjärnors avstånd.",
+ unit:"Rymdmission och datakatalog."
+},
+{
+ term:"Gaia DR3",
+ category:"data",
+ meaning:"Gaia Data Release 3 – den tredje stora datareleasen från Gaia.",
+ why:"Den innehåller astronomiska mätningar och sammanställda uppgifter om ett mycket stort antal objekt.",
+ example:"I katalogen kan vi hitta bland annat source_id, RA, deklination, parallax och fotometri.",
+ unit:"Dataversion."
+},
+{
+ term:"Händelsehorisont",
+ category:"fysik",
+ meaning:"Gränsen runt ett svart hål där inget innanför gränsen kan ta sig ut till en avlägsen observatör, inte ens ljus.",
+ why:"Den markerar det som brukar kallas en punkt utan återvändo.",
+ example:"Om en ljusstråle passerar in över händelsehorisonten kan den inte komma ut igen.",
+ unit:"Ingen särskild enhet. Gränsens storlek beror bland annat på det svarta hålets massa och rotation.",
+ status:"Begreppet följer av den allmänna relativitetsteorin. Egenskaperna hos det inre av svarta hål är fortfarande ett forskningsområde."
+},
+{
+ term:"Himmelsekvatorn",
+ category:"position",
+ meaning:"En tänkt linje på himlen som är en fortsättning av jordens ekvator ut i rymden.",
+ why:"Den är nollinjen för deklination.",
+ example:"Objekt på himmelsekvatorn har deklinationen 0°.",
+ unit:"Referenslinje."
+},
+{
+ term:"ICRS",
+ category:"position",
+ meaning:"International Celestial Reference System – ett internationellt referenssystem för positioner på himlen.",
+ why:"Det gör att astronomer kan ange och jämföra positioner på ett gemensamt sätt.",
+ example:"Gaia anger stjärnpositioner i ett himmelskt referenssystem som är knutet till ICRS.",
+ unit:"Referenssystem."
+},
+{
+ term:"J2000",
+ category:"position",
+ meaning:"En referensepok som anger en standardiserad tidpunkt kring år 2000 för astronomiska koordinater.",
+ why:"Koordinater kan förändras över tid när stjärnor rör sig och jordens orientering förändras.",
+ example:"En position angiven för epok J2000 är inte nödvändigtvis exakt samma position som för år 2026.",
+ unit:"Referensepok."
+},
+{
+ term:"Ljusår",
+ category:"avstand",
+ meaning:"Den sträcka ljuset färdas i vakuum under ett år.",
+ why:"Det är ett praktiskt sätt att ange de enorma avstånden mellan stjärnor och galaxer.",
+ example:"Ett ljusår är ungefär 9,46 biljoner kilometer.",
+ unit:"Avstånd – inte tid."
+},
+{
+ term:"Ljusets restid",
+ category:"avstand",
+ meaning:"Den tid det tar för ljuset att färdas från ett objekt till oss.",
+ why:"När vi ser avlägsna objekt ser vi dem som de var när ljuset lämnade dem.",
+ example:"Solljuset tar ungefär 8 minuter och 20 sekunder att nå jorden.",
+ unit:"Sekunder, år eller miljoner år."
+},
+{
+ term:"Magnitud",
+ category:"ljus",
+ meaning:"Ett astronomiskt mått på ljusstyrka. Skalan är omvänd: ett lägre tal betyder ett ljusstarkare objekt.",
+ why:"Astronomer använder magnitud för att jämföra hur ljusa objekt verkar eller hur mycket ljus de avger.",
+ example:"Sirius har en negativ skenbar magnitud och är mycket ljusstark på natthimlen.",
+ unit:"Magnitud."
+},
+{
+ term:"Parallax",
+ category:"avstand",
+ meaning:"En skenbar förskjutning av ett objekts position när vi betraktar det från olika platser.",
+ why:"Astronomer kan använda parallax för att bestämma avstånd till närliggande stjärnor.",
+ example:"Håll upp ett finger och blunda växelvis med höger och vänster öga. Fingret verkar flytta sig mot bakgrunden.",
+ unit:"Bågsekunder eller millibågsekunder."
+},
+{
+ term:"Parallaxfel",
+ category:"data",
+ meaning:"Osäkerheten i en uppmätt parallax.",
+ why:"Om mätfelet är stort i förhållande till parallaxen blir det svårt att bestämma avståndet säkert.",
+ example:"En parallax på 1,0 ± 0,1 millibågsekunder är mer precis än 1,0 ± 0,8 millibågsekunder.",
+ unit:"Samma enhet som parallaxen."
+},
+{
+ term:"Parallaxmetoden",
+ category:"avstand",
+ meaning:"En metod för att uppskatta avstånd genom att mäta en stjärnas skenbara positionsförändring under jordens bana runt solen.",
+ why:"Det är en av de viktigaste direkta metoderna för att mäta avstånd till närliggande stjärnor.",
+ example:"Om en stjärna har parallaxen 1 bågsekund ligger den på avståndet 1 parsec.",
+ unit:"Parsec eller ljusår."
+},
+{
+ term:"Parsec",
+ category:"avstand",
+ meaning:"En astronomisk avståndsenhet som bygger på parallax.",
+ why:"Den används ofta inom astronomin eftersom den hänger direkt ihop med hur stjärnors avstånd mäts.",
+ example:"1 parsec motsvarar ungefär 3,26 ljusår.",
+ unit:"pc."
+},
+{
+ term:"RA – Rektascension",
+ category:"position",
+ meaning:"Ett mått på var ett objekt ligger längs himmelsekvatorn. Det kan jämföras med longitud på jordklotet.",
+ why:"RA används tillsammans med deklination för att ange ett objekts position på himlen.",
+ example:"RA kan anges i timmar, minuter och sekunder eller omräknat till grader. Ett helt varv motsvarar 24 timmar eller 360 grader.",
+ unit:"Timmar eller grader."
+},
+{
+ term:"Rödförskjutning",
+ category:"ljus",
+ meaning:"När ljusets våglängd blir längre så att det förskjuts mot den röda delen av spektrumet.",
+ why:"Den kan ge information om ett objekts rörelse och, för avlägsna galaxer, om universums expansion.",
+ example:"Ljus från många avlägsna galaxer är rödförskjutet eftersom universum har expanderat medan ljuset färdats.",
+ unit:"Ofta betecknad z."
+},
+{
+ term:"RP – Red Photometer",
+ category:"ljus",
+ meaning:"Gaias rödare ljusmätning. Den registrerar ljus inom ett våglängdsområde som är känsligare för rött och nära infrarött ljus.",
+ why:"Tillsammans med BP ger RP information om stjärnans ljusfördelning.",
+ example:"Skillnaden mellan BP och RP används för att beräkna färgindexet BP − RP.",
+ unit:"Magnitud."
+},
+{
+ term:"Skenbar ljusstyrka",
+ category:"ljus",
+ meaning:"Hur ljusstarkt ett objekt verkar från jorden.",
+ why:"En stjärna kan verka ljusstark för att den är nära, för att den verkligen är mycket ljusstark eller av båda anledningarna.",
+ example:"Solen ser mycket ljusstark ut eftersom den ligger nära oss.",
+ unit:"Magnitud."
+},
+{
+ term:"Source ID",
+ category:"data",
+ meaning:"Ett unikt identifikationsnummer för en post i en astronomisk katalog.",
+ why:"Det gör att vi kan skilja en stjärna från alla andra poster, även om den saknar ett välkänt namn.",
+ example:"Gaia DR3 använder source_id för att identifiera katalogens objekt.",
+ unit:"Unikt katalognummer."
+},
+{
+ term:"Ungefärlig ljusstyrka i Gaia G-band",
+ category:"data",
+ meaning:"Ett mått på hur mycket ljus Gaia registrerat i sitt breda G-band.",
+ why:"Det gör det möjligt att jämföra hur ljusstarka olika objekt verkar i just G-bandets mätområde.",
+ example:"Ett lägre G-magnitudvärde betyder att objektet är ljusstarkare i G-bandet.",
+ unit:"Magnitud."
+},
+{
+ term:"Universums expansion",
+ category:"fysik",
+ meaning:"Att avstånden mellan mycket avlägsna galaxer i genomsnitt ökar med tiden.",
+ why:"Expansionen påverkar hur vi tolkar ljuset från avlägsna galaxer och hur vi räknar ut deras avstånd och ljusets restid.",
+ example:"Ljuset från en avlägsen galax kan sträckas ut mot längre våglängder under resan till oss.",
+ unit:"Beskrivs med kosmologiska modeller."
+},
+{
+ term:"Yttemperatur",
+ category:"ljus",
+ meaning:"Temperaturen vid en stjärnas synliga yttre lager, där det mesta av det ljus vi ser kommer ifrån.",
+ why:"Yttemperaturen påverkar stjärnans färg. Blå stjärnor är generellt hetare än gula, orange och röda stjärnor.",
+ example:"Arcturus är orange och svalare vid ytan än solen. Betelgeuse är ännu svalare och rödare.",
+ unit:"Kelvin (K)."
 }
 ];
 
 function renderGlossary(){
  const grid=document.getElementById("glossaryGrid");
- if(!grid)return;
+ const search=document.getElementById("glossarySearch");
+ const category=document.getElementById("glossaryCategory");
+ const count=document.getElementById("glossaryCount");
 
- grid.innerHTML=glossary.map((item,index)=>`
-  <article class="card">
-   <h3>${item.term}</h3>
-   <p class="good"><strong>${item.short}</strong></p>
-   <details>
-    <summary style="cursor:pointer;color:var(--gold)">
-      Läs förklaringen
-    </summary>
-    <p>${item.explain}</p>
-    <p><strong>Jämförelse:</strong> ${item.analogy}</p>
-    <p><strong>Exempel:</strong> ${item.example}</p>
-    <p class="muted"><strong>Enhet:</strong> ${item.unit}</p>
-   </details>
-  </article>
+ if(!grid || !search || !category || !count){
+   console.warn("Ordlistans HTML-element saknas.");
+   return;
+ }
+
+ const query=search.value.trim().toLocaleLowerCase("sv");
+ const selectedCategory=category.value;
+
+ const sorted=[...glossary].sort((a,b)=>
+   a.term.localeCompare(b.term,"sv",{sensitivity:"base"})
+ );
+
+ const filtered=sorted.filter(item=>{
+   const text=[
+     item.term,item.meaning,item.why,item.example,
+     item.unit,item.status||""
+   ].join(" ").toLocaleLowerCase("sv");
+
+   return text.includes(query) &&
+     (selectedCategory==="alla" || item.category===selectedCategory);
+ });
+
+ count.textContent=
+   `Visar ${filtered.length} av ${glossary.length} begrepp.`;
+
+ if(!filtered.length){
+   grid.innerHTML="<article class='card'><p>Inga begrepp hittades. Prova ett annat sökord.</p></article>";
+   return;
+ }
+
+ grid.innerHTML=filtered.map(item=>`
+   <article class="card">
+     <h3>${item.term}</h3>
+     <p><strong>Med vanliga ord:</strong> ${item.meaning}</p>
+     <details>
+       <summary style="cursor:pointer;color:var(--gold)">
+         Varför är det viktigt? Läs mer
+       </summary>
+       <p><strong>Varför:</strong> ${item.why}</p>
+       <p><strong>Exempel:</strong> ${item.example}</p>
+       <p><strong>Enhet:</strong> ${item.unit}</p>
+       ${item.status?`<p><strong>Kunskapsstatus:</strong> ${item.status}</p>`:""}
+     </details>
+   </article>
  `).join("");
 }
+
+document.getElementById("glossarySearch")
+  ?.addEventListener("input",renderGlossary);
+
+document.getElementById("glossaryCategory")
+  ?.addEventListener("change",renderGlossary);
 
 renderGlossary();
   
