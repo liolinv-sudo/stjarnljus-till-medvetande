@@ -482,6 +482,240 @@ document.getElementById("clearImported").addEventListener("click",()=>{
  updateTimeObjectList();drawSky();if(!getObject(selectedId))selectObject("chum");
 });
 
+  /* DIREKTSÖKNING I ESA GAIA DR3 */
+
+const gaiaPanel = document.createElement("article");
+gaiaPanel.className = "card";
+gaiaPanel.style.marginTop = "16px";
+
+gaiaPanel.innerHTML = `
+  <h3>Sök direkt i Gaia DR3</h3>
+  <p>
+    Sök efter verkliga stjärnor utifrån en position på himlen.
+    Resultaten hämtas från ESA:s Gaia-katalog.
+  </p>
+
+  <div class="grid">
+    <div>
+      <label for="gaiaRA">Rektascension (RA), grader</label>
+      <input id="gaiaRA" type="number" value="316.75"
+        min="0" max="360" step="0.001" style="width:100%">
+    </div>
+
+    <div>
+      <label for="gaiaDec">Deklination, grader</label>
+      <input id="gaiaDec" type="number" value="38.75"
+        min="-90" max="90" step="0.001" style="width:100%">
+    </div>
+
+    <div>
+      <label for="gaiaRadius">Sökradie, bågminuter</label>
+      <input id="gaiaRadius" type="number" value="30"
+        min="1" max="120" step="1" style="width:100%">
+    </div>
+
+    <div>
+      <label for="gaiaLimit">Max antal träffar</label>
+      <select id="gaiaLimit" style="width:100%">
+        <option value="25">25 stjärnor</option>
+        <option value="50" selected>50 stjärnor</option>
+        <option value="100">100 stjärnor</option>
+        <option value="200">200 stjärnor</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="gaiaSearch">
+      Sök i Gaia
+    </button>
+  </div>
+
+  <div id="gaiaStatus" aria-live="polite">
+    Redo att söka i Gaia DR3.
+  </div>
+
+  <div id="gaiaFallback" style="margin-top:10px"></div>
+`;
+
+document.querySelector("#katalog .grid").appendChild(gaiaPanel);
+
+
+async function searchGaia() {
+  const status = document.getElementById("gaiaStatus");
+  const fallback = document.getElementById("gaiaFallback");
+  const button = document.getElementById("gaiaSearch");
+
+  const ra = Number(document.getElementById("gaiaRA").value);
+  const dec = Number(document.getElementById("gaiaDec").value);
+  const radius = Number(document.getElementById("gaiaRadius").value);
+  const limit = Number(document.getElementById("gaiaLimit").value);
+
+  if (
+    !Number.isFinite(ra) || ra < 0 || ra > 360 ||
+    !Number.isFinite(dec) || dec < -90 || dec > 90 ||
+    !Number.isFinite(radius) || radius <= 0 || radius > 120
+  ) {
+    status.textContent = "Kontrollera koordinaterna och sökradien.";
+    return;
+  }
+
+  const radiusDegrees = radius / 60;
+
+  const adql = `
+    SELECT TOP ${limit}
+      source_id,
+      ra,
+      dec,
+      parallax,
+      parallax_error,
+      phot_g_mean_mag,
+      bp_rp
+    FROM gaiadr3.gaia_source
+    WHERE 1 = CONTAINS(
+      POINT('ICRS', ra, dec),
+      CIRCLE('ICRS', ${ra}, ${dec}, ${radiusDegrees})
+    )
+    ORDER BY phot_g_mean_mag ASC
+  `;
+
+  const params = new URLSearchParams({
+    REQUEST: "doQuery",
+    LANG: "ADQL",
+    FORMAT: "csv",
+    MAXREC: String(limit),
+    QUERY: adql
+  });
+
+  const url =
+    "https://gea.esac.esa.int/tap-server/tap/sync?" +
+    params.toString();
+
+  button.disabled = true;
+  fallback.innerHTML = "";
+  status.textContent = "Söker i ESA:s Gaia-arkiv…";
+
+  try {
+    const response = await fetch(url, {
+      method: "GET"
+    });
+
+    if (!response.ok) {
+      throw new Error("Gaia svarade med HTTP " + response.status);
+    }
+
+    const csv = await response.text();
+
+    if (
+      csv.trim().startsWith("<") ||
+      csv.toLowerCase().includes("error")
+    ) {
+      throw new Error("Gaia returnerade ett felaktigt svar.");
+    }
+
+    const rows = parseCSV(csv);
+
+    if (!rows.length) {
+      status.textContent =
+        "Inga objekt hittades i det valda området.";
+      return;
+    }
+
+    const results = rows.map((r, i) => {
+      const source = findVal(r, ["source_id"]);
+      const raValue = num(findVal(r, ["ra"]));
+      const decValue = num(findVal(r, ["dec"]));
+      const parallax = num(findVal(r, ["parallax"]));
+      const parallaxError =
+        num(findVal(r, ["parallax_error"]));
+      const magnitude =
+        num(findVal(r, ["phot_g_mean_mag"]));
+      const colorIndex =
+        num(findVal(r, ["bp_rp"]));
+
+      if (raValue == null || decValue == null) {
+        return null;
+      }
+
+      const distance =
+        parallax != null && parallax > 0
+          ? 3261.56 / parallax
+          : null;
+
+      return {
+        id: "gaia-" + String(source || i),
+        name: "Gaia DR3 " + (source || "objekt " + (i + 1)),
+        type: "Stjärna – Gaia DR3",
+        ra: raValue,
+        dec: decValue,
+        ly: distance,
+        parallax: parallax,
+        parallaxError: parallaxError,
+        mag: magnitude,
+        bpRp: colorIndex,
+        color: "#a8e6c1",
+        source: source || "",
+        note:
+          "Hämtad från ESA Gaia Data Release 3. " +
+          (distance != null
+            ? "Avståndet är en förenklad uppskattning från parallax. " +
+              "Parallaxfel och mätkvalitet påverkar resultatet."
+            : "Ingen positiv parallax fanns tillgänglig för en enkel avståndsuppskattning.")
+      };
+    }).filter(Boolean);
+
+    if (!results.length) {
+      status.textContent =
+        "Svaret innehöll inga användbara stjärnpositioner.";
+      return;
+    }
+
+    // Lägg till resultaten utan att radera tidigare importer.
+    const known = new Set(objects.map(o => o.id));
+
+    const newResults = results.filter(o => !known.has(o.id));
+
+    importedObjects = [...importedObjects, ...newResults];
+    objects = [...baseObjects, ...importedObjects];
+
+    updateTimeObjectList();
+    drawSky();
+
+    status.innerHTML =
+      `<span class="good">Klart!</span> ` +
+      `${results.length} stjärnor hämtades från Gaia. ` +
+      `${newResults.length} var nya i kartan.`;
+
+    renderDetails(results[0]);
+
+  } catch (error) {
+    status.textContent =
+      "Webbläsaren kunde inte läsa svaret direkt. " +
+      "Det kan bero på CORS eller tillfälliga problem hos Gaia.";
+
+    fallback.innerHTML = `
+      <p>
+        Du kan ändå öppna samma sökning hos ESA och hämta
+        resultatet som CSV.
+      </p>
+      <a href="${url}" target="_blank" rel="noopener">
+        Öppna Gaia-sökningen hos ESA
+      </a>
+      <p class="muted">
+        Spara resultatet som CSV och använd sedan
+        CSV-importen ovan.
+      </p>
+    `;
+    console.warn("Gaia-sökning:", error);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document
+  .getElementById("gaiaSearch")
+  .addEventListener("click", searchGaia);
+  
 /* Starta sidan */
 renderDetails(getObject(selectedId));
 updateTimeObjectList();
