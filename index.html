@@ -732,6 +732,177 @@ async function searchGaia() {
 document
   .getElementById("gaiaSearch")
   .addEventListener("click", searchGaia);
+
+  /* PEDAGOGISK ASTRONOMISK ORDLISTA */
+
+const glossary = [
+{
+ term:"RA – Rektascension",
+ short:"Var på himlen hittar vi objektet?",
+ explain:
+ "RA är en förkortning av Right Ascension. På svenska heter det rektascension. Det är ett sätt att ange position på himlen, ungefär som longitud anger position på jordklotet.",
+ analogy:
+ "Tänk dig jordens längdgrader, men överförda till stjärnhimlen.",
+ example:
+ "RA anges ofta i timmar, minuter och sekunder, men i vår stjärnkarta använder vi grader. Hela varvet runt himlen motsvarar 360 grader eller 24 timmar.",
+ unit:"Grader eller timmar",
+},
+
+{
+ term:"Deklination – Dec",
+ short:"Hur högt eller lågt ligger objektet på himlen?",
+ explain:
+ "Deklination anger hur långt norrut eller söderut ett objekt ligger i förhållande till himmelsekvatorn.",
+ analogy:
+ "Ungefär som latitud på jorden. Ekvatorn är nollpunkten. Nordpolen är +90 grader och sydpolen -90 grader.",
+ example:
+ "En stjärna med deklination +40 grader ligger norr om himmelsekvatorn.",
+ unit:"Grader från -90 till +90",
+},
+
+{
+ term:"Parallax",
+ short:"Hur kan vi mäta avstånd till stjärnor?",
+ explain:
+ "Parallax är en skenbar förskjutning av en stjärnas position när vi observerar den från olika platser. Jorden befinner sig på olika ställen i sin bana runt solen under året.",
+ analogy:
+ "Håll upp ett finger framför ansiktet. Blunda med ena ögat och sedan det andra. Fingret verkar flytta sig mot bakgrunden. Det är samma grundprincip.",
+ example:
+ "Genom att mäta stjärnans mycket lilla skenbara förflyttning kan astronomer beräkna dess avstånd.",
+ unit:"Bågsekunder eller millibågsekunder (mas)",
+},
+
+{
+ term:"Ljusår",
+ short:"Hur långt är ett ljusår?",
+ explain:
+ "Ett ljusår är den sträcka ljuset färdas under ett år. Ljuset rör sig med ungefär 300 000 kilometer per sekund.",
+ analogy:
+ "Om ljuset kunde färdas runt jorden skulle det hinna runt den ungefär 7,5 gånger på en sekund.",
+ example:
+ "Ett ljusår motsvarar ungefär 9,46 biljoner kilometer. En stjärna 10 ljusår bort visar vi därför ungefär som den var för 10 år sedan.",
+ unit:"Avstånd",
+},
+
+{
+ term:"Ljusets restid",
+ short:"Hur länge har ljuset varit på väg?",
+ explain:
+ "Det är tiden som ljuset behöver för att färdas från ett objekt till oss.",
+ analogy:
+ "Ungefär som ett brev som skickas från en avlägsen plats. När brevet kommer fram berättar det om hur det var när det skickades.",
+ example:
+ "Ljuset från solen tar ungefär 8 minuter och 20 sekunder att nå jorden.",
+ unit:"Sekunder, år eller miljoner år",
+},
+
+{
+ term:"Parallaxfel",
+ short:"Hur säkert är avståndet vi räknat fram?",
+ explain:
+ "Alla mätningar har en viss osäkerhet. Parallaxfelet anger hur osäker själva parallaxmätningen är.",
+ analogy:
+ "Tänk dig att mäta ett bord med en linjal. Om du bara kan läsa av hela centimeter blir resultatet mindre exakt än om du kan läsa millimeter.",
+ example:
+ "Om parallaxen är liten i förhållande till mätfelet blir avståndsberäkningen osäker.",
+ unit:"Samma enhet som parallaxen",
+},
+
+{
+ term:"Rödförskjutning",
+ short:"Hur kan ljus berätta om universums expansion?",
+ explain:
+ "När ljus från mycket avlägsna galaxer färdas genom ett expanderande universum sträcks dess våglängd ut. Ljuset förskjuts mot rödare våglängder.",
+ analogy:
+ "Föreställ dig en våg på ett gummiband. När bandet sträcks ut blir avståndet mellan vågtopparna större.",
+ example:
+ "Astronomer använder rödförskjutning för att undersöka avlägsna galaxer och universums historia.",
+ unit:"Betecknas ofta med z",
+},
+
+{
+ term:"Gaia",
+ short:"Vad är det för något?",
+ explain:
+ "Gaia är en rymdmission från Europeiska rymdorganisationen ESA. Satelliten har kartlagt positioner, rörelser, ljusstyrkor och andra egenskaper hos enorma mängder stjärnor.",
+ analogy:
+ "Tänk dig en mycket noggrann folkräkning av stjärnorna i vår del av universum.",
+ example:
+ "Gaia-data kan hjälpa oss att bestämma avstånd till stjärnor genom parallax.",
+ unit:"Rymdmission och astronomisk katalog",
+},
+
+{
+ term:"ICRS och J2000",
+ short:"Vad betyder koordinatsystemets referens?",
+ explain:
+ "För att astronomer ska kunna jämföra positioner måste de använda gemensamma referenssystem. ICRS är ett internationellt himmelskt referenssystem. J2000 används ofta som referensepok för koordinater omkring år 2000.",
+ analogy:
+ "Ungefär som att alla använder samma karta och samma utgångspunkt när de beskriver en plats.",
+ example:
+ "Om två kataloger använder olika referenser kan positionerna behöva räknas om innan de jämförs.",
+ unit:"Referenssystem och epok",
+},
+
+{
+ term:"Magnitud",
+ short:"Hur ljusstark verkar en stjärna?",
+ explain:
+ "Magnitud är ett mått på hur ljusstarkt ett objekt verkar från vår observationsplats. Skalan är omvänd: lägre tal betyder ljusare objekt.",
+ analogy:
+ "Tänk på en skala där en stark strålkastare får ett lägre magnitudtal än ett svagt ljus.",
+ example:
+ "Sirius har en negativ skenbar magnitud och är därför mycket ljusstark på natthimlen.",
+ unit:"Magnitud",
+},
+
+{
+ term:"Egenrörelse",
+ short:"Rör sig stjärnorna?",
+ explain:
+ "Ja. Stjärnor rör sig genom galaxen. Egenrörelse beskriver hur deras position på himlen förändras över tid, sett från vår synvinkel.",
+ analogy:
+ "Tänk dig människor som går genom ett stort rum. På långt håll kan deras rörelser se mycket små ut.",
+ example:
+ "Genom att jämföra noggranna stjärnkartor från olika år kan astronomer upptäcka stjärnornas rörelser.",
+ unit:"Vinkel per år",
+},
+
+{
+ term:"Rödförskjutning och kosmologiskt avstånd",
+ short:"Varför är avstånd till galaxer komplicerade?",
+ explain:
+ "Eftersom universum expanderar medan ljuset färdas kan en galax vara mycket längre bort i dag än den var när ljuset lämnade den. Därför måste astronomer skilja mellan ljusets restid och galaxens nuvarande avstånd.",
+ analogy:
+ "Tänk dig att en båt färdas över en sjö medan själva sjön långsamt växer. Sträckan båten färdats och avståndet mellan start och mål i dag är inte samma sak.",
+ example:
+ "För avlägsna galaxer behöver vi bland annat rödförskjutning och en kosmologisk modell för att uppskatta ljusets restid.",
+ unit:"Ljusår, miljarder år och rödförskjutning",
+}
+];
+
+function renderGlossary(){
+ const grid=document.getElementById("glossaryGrid");
+ if(!grid)return;
+
+ grid.innerHTML=glossary.map((item,index)=>`
+  <article class="card">
+   <h3>${item.term}</h3>
+   <p class="good"><strong>${item.short}</strong></p>
+   <details>
+    <summary style="cursor:pointer;color:var(--gold)">
+      Läs förklaringen
+    </summary>
+    <p>${item.explain}</p>
+    <p><strong>Jämförelse:</strong> ${item.analogy}</p>
+    <p><strong>Exempel:</strong> ${item.example}</p>
+    <p class="muted"><strong>Enhet:</strong> ${item.unit}</p>
+   </details>
+  </article>
+ `).join("");
+}
+
+renderGlossary();
   
 /* Starta sidan */
 renderDetails(getObject(selectedId));
