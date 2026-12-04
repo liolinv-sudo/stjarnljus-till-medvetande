@@ -102,28 +102,32 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 
 <section id="stjarnkartan">
   <h2>Stjärnkartan</h2>
-  <p class="muted">En förenklad karta över himlen. Den använder ekvatoriella koordinater (RA och deklination), ungefär enligt J2000/ICRS. Den är inte en fullständig planetariumkarta: den visar inte din lokala horisont och tar ännu inte hänsyn till stjärnornas egenrörelser över tid.</p>
+  <p class="muted">
+  En lokal himmelskarta som visar hur himlen ser ut från en vald plats.
+  Välj ort, datum och klockslag för att se vilka objekt som ligger över horisonten.
+</p>
+
+<div class="card">
+  <h3>Var befinner sig observatören?</h3>
   <div class="controls">
-    <input id="search" type="search" placeholder="Sök namn eller objekttyp…" aria-label="Sök objekt">
-    <button id="resetView">Återställ karta</button>
-    <button id="showAll">Visa alla objekt</button>
+    <label for="skyPlace">Plats</label>
+    <input id="skyPlace" type="search" value="Stockholm"
+      placeholder="Skriv ort, t.ex. Stockholm">
+    <button id="findPlace" class="primary">Använd plats</button>
   </div>
-  <div id="skyWrap">
-    <canvas id="sky" aria-label="Interaktiv stjärnkarta"></canvas>
-    <div class="skyhint">Dra för att flytta · scrolla eller nyp för att zooma · tryck på en punkt</div>
+  <div class="controls">
+    <label for="skyDate">Datum</label>
+    <input id="skyDate" type="date">
+    <label for="skyTime">Klockslag</label>
+    <input id="skyTime" type="time">
   </div>
-  <div class="grid" style="margin-top:16px">
-    <article class="card" id="objectDetails">
-      <h3>Välj ett objekt</h3>
-      <p class="muted">Tryck på en stjärna eller ett annat objekt på kartan för att läsa mer.</p>
-    </article>
-    <article class="card">
-      <h3>Vad kartan visar</h3>
-      <p>Positionerna är ungefärliga koordinater. För stjärnor kan avståndet ofta uppskattas med parallax: en liten skenbar förskjutning som uppstår när jorden rör sig runt solen.</p>
-      <p>Ju mindre parallaxvinkel, desto större avstånd. När vinkeln blir mycket liten blir mätosäkerheten särskilt viktig.</p>
-      <p class="muted">Kartan är avsedd för utforskning och lärande, inte för exakt astronomisk positionsbestämning.</p>
-    </article>
-  </div>
+  <p id="placeStatus" class="muted" aria-live="polite">
+    Utgångspunkt: Stockholm.
+  </p>
+  <p class="muted">
+    Platsökningen använder OpenStreetMaps geokodningstjänst Nominatim.
+  </p>
+</div>
 </section>
 
 <section id="tidsmaskinen">
